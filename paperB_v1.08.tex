@@ -1,0 +1,1049 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,needspace}
+\usepackage[top=0.80in,bottom=0.80in,left=1in,right=1in]{geometry}
+\usepackage{tikz}
+\usetikzlibrary{patterns,arrows.meta,decorations.pathreplacing,calc,positioning}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black]{hyperref}
+
+\hypersetup{pdftitle={Hilbert's irreducibility theorem holds at small primes with prescribed local behavior}, pdfauthor={Dave Goel}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\newtheorem*{maincor}{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\numberwithin{equation}{section}
+\emergencystretch=2em
+\setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+\title[Hilbert's irreducibility theorem holds at small primes]{Hilbert's irreducibility theorem holds at small primes with prescribed local behavior}
+\author{Dave Goel}
+\subjclass[2020]{Primary 11R32, 12E25; Secondary 11R44, 12F12, 20B30}
+\keywords{Hilbert irreducibility theorem, prime specializations, invariable generation, Grunwald problem, Chebotarev density theorem}
+
+\begin{document}
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize First version: December 10, 2026. This version: December 10, 2026.
+\end{center}
+\vspace{0.3\baselineskip}
+
+\begin{abstract}
+Hilbert's irreducibility theorem guarantees infinitely many specializations of an irreducible polynomial $P(T, X)$ over a number field that keep its Galois group $G$, yet explicit bounds for prime specializations with congruences over varying base fields remain sparse. Building on the Extended Riemann Hypothesis recently announced by Alp\"oge and an anonymous collaborator, we construct a prime element of the base ring realizing $G$ and arbitrary invertible congruences at finitely many good primes, with norm bounded explicitly in height, base discriminant, class number, and modulus. Over the rationals, the least good prime is bounded above by the fourth power of the logarithmic height (up to iterated logarithms) for every non-abelian finite simple group (including $A_n$, $n \ge 5$) and every regular symmetric group except $S_6$. We also prove explicit integral specializations and polynomial discriminant bounds for regular covers with unramified and admissible totally tamely ramified cyclic data.
+\end{abstract}
+
+
+\section{Introduction}\label{sec:intro}
+
+Let $k$ be a number field of degree $d = [k:\mathbb{Q}]$, discriminant $D_k$, class number $h_k$, and ring of integers $\mathcal{O}_k$. Let $P(T, X) = \sum_{i=0}^n \sum_{j=0}^m a_{i,j} T^j X^i \in \mathcal{O}_k[T, X]$ be irreducible over $k(T)$ with degrees $n = \deg_X(P) \ge 2$ and $m = \deg_T(P) \ge 1$, archimedean height $H = H(P) := \max(2, \max_{i,j}\|a_{i,j}\|_\infty)$ (where $\|\alpha\|_\infty := \max_{\sigma : k \hookrightarrow \mathbb{C}} |\sigma(\alpha)|$), logarithmic height $h = \log H$, and arithmetic Galois group $G := \operatorname{Gal}(L/k(T)) \le S_n$, where $L/k(T)$ is the splitting field of $P$. Write $k_0 := L \cap \overline{k}$ for the constant field of $L$ and $G^{\mathrm{geom}} := \operatorname{Gal}(L/k_0(T)) \trianglelefteq G$ for its geometric Galois group; we say that $P$ is \emph{$k$-regular} when $k_0 = k$ (equivalently $G^{\mathrm{geom}} = G$).
+
+Hilbert's irreducibility theorem guarantees infinitely many $t \in \mathcal{O}_k$ for which the specialized polynomial $P(t, X)$ remains separable of degree $n$ with full Galois group $G$. A natural quantitative question asks how small such a specialization can be---and, much more demandingly, whether one can choose $t$ to be a \emph{prime element} $\pi \in \mathcal{O}_k$ (a rational prime $p$ when $k = \mathbb{Q}$) satisfying arbitrary invertible congruences at a finite set $S$ of good primes, with explicit dependence on $H$, $|D_k|$, $h_k$, and the congruence modulus $\mathfrak{m}_S$.
+
+\begin{figure}[t]
+\centering
+\definecolor{newFill}{RGB}{31,106,74}
+\definecolor{newDraw}{RGB}{18,70,48}
+\definecolor{newTint}{RGB}{235,246,240}
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+  x=0.78cm, y=0.95cm,
+  font=\footnotesize,
+  >=Stealth,
+  beforeFill/.style={fill=gray!18, draw=gray!65!black, line width=0.65pt},
+  beforeRange/.style={pattern=north east lines, pattern color=gray!55, draw=gray!65!black, dashed, line width=0.55pt},
+  afterFill/.style={fill=newFill, draw=newDraw, line width=0.75pt},
+  cfsFill/.style={fill=white, pattern=north east lines, pattern color=newFill, draw=newDraw, line width=0.65pt},
+]
+  \node[font=\small\bfseries, anchor=center] at (5.10, 6.28)
+    {Exponent $\alpha$ in the least \emph{prime} specialization $p \ll_{G,n,m} (\log H)^{\alpha}(\log\log H)^2$ over $\mathbb{Q}$ (full group $G$)};
+
+  \foreach \x in {0,2,4,6,8,10,12} {
+    \draw[gray!22, line width=0.45pt] (\x, 0.0) -- (\x, 5.45);
+    \draw[gray!70!black, line width=0.55pt] (\x, 0.0) -- (\x, -0.12);
+    \node[anchor=north, font=\scriptsize, text=gray!30!black] at (\x, -0.15) {$\x$};
+  }
+  \draw[newDraw, densely dashed, line width=0.85pt] (4, 0.0) -- (4, 5.48);
+  \node[anchor=south, font=\scriptsize\bfseries, text=newDraw, fill=white, inner sep=1.5pt]
+    at (4, 5.50) {Theorem~\ref{thm:A}: $\alpha = 4$};
+
+  \draw[gray!75!black, line width=0.75pt] (0, 0.0) -- (12.4, 0.0);
+  \draw[gray!75!black, line width=0.75pt] (0, 0.0) -- (0, 5.45);
+  \node[anchor=north, font=\scriptsize\bfseries] at (6.0, -0.58)
+    {Exponent $\alpha$ of $\log H$ \quad (lower is sharper)};
+
+  \foreach \y in {1.38, 2.74, 4.10} {
+    \draw[gray!25, dotted, line width=0.5pt] (-5.25, \y) -- (15.55, \y);
+  }
+
+  \node[font=\scriptsize\bfseries, text=gray!30!black, anchor=center] at (14.25, 5.62) {Before $\to$ After};
+
+  \node[anchor=east, align=right, font=\footnotesize\bfseries] at (-0.25, 4.92) {$S_n$ ($n \ge 3,\ n \neq 6$)};
+  \node[anchor=east, align=right, font=\scriptsize, text=gray!45!black] at (-0.25, 4.55) {$\mathbb{Q}$-regular;\ $m(S_n)=2$};
+  \filldraw[beforeFill] (0, 4.82) rectangle (12.0, 5.20);
+  \node[anchor=west, font=\scriptsize, text=gray!30!black] at (12.14, 5.01) {$12$};
+  \filldraw[afterFill] (0, 4.34) rectangle (4.0, 4.72);
+  \node[anchor=west, font=\scriptsize\bfseries, text=newDraw, fill=white, inner sep=1pt] at (4.16, 4.53) {$4$ \normalfont($r_{\mathrm{inv}}=2$, \cite{Tra19})};
+  \node[anchor=center, font=\scriptsize\bfseries, text=newDraw,
+        fill=newTint, draw=newFill, rounded corners=2pt, inner sep=2.5pt] at (14.25, 4.77) {$12 \to 4$};
+
+  \node[anchor=east, align=right, font=\footnotesize\bfseries] at (-0.25, 3.56) {$S_6$};
+  \node[anchor=east, align=right, font=\scriptsize, text=gray!45!black] at (-0.25, 3.19) {$\mathbb{Q}$-regular;\ $m(S_6)=2$};
+  \filldraw[beforeFill] (0, 3.46) rectangle (12.0, 3.84);
+  \node[anchor=west, font=\scriptsize, text=gray!30!black] at (12.14, 3.65) {$12$};
+  \filldraw[afterFill] (0, 2.98) rectangle (6.0, 3.36);
+  \node[anchor=west, font=\scriptsize\bfseries, text=newDraw, fill=white, inner sep=1pt] at (6.16, 3.17) {$6$ \normalfont($r_{\mathrm{inv}}=3$, \cite{Tra19})};
+  \node[anchor=center, font=\scriptsize\bfseries, text=newDraw,
+        fill=newTint, draw=newFill, rounded corners=2pt, inner sep=2.5pt] at (14.25, 3.41) {$12 \to 6$};
+
+  \node[anchor=east, align=right, font=\footnotesize\bfseries] at (-0.25, 2.20) {$A_n$ ($n \ge 5$)};
+  \node[anchor=east, align=right, font=\scriptsize, text=gray!45!black] at (-0.25, 1.83) {regular \emph{or} non-regular;\ $m(A_n)=n$};
+  \filldraw[beforeFill] (0, 2.10) rectangle (6.0, 2.48);
+  \filldraw[beforeRange] (6.0, 2.10) rectangle (7.5, 2.48);
+  \node[anchor=west, font=\scriptsize, text=gray!30!black, fill=white, inner sep=1pt] at (7.66, 2.29) {$\frac{6n}{n-1} \in (6,\,7.5]$ ($7.5$ at $A_5$)};
+  \filldraw[afterFill] (0, 1.62) rectangle (4.0, 2.00);
+  \filldraw[cfsFill] (4.0, 1.62) rectangle (6.0, 2.00);
+  \node[anchor=west, font=\scriptsize\bfseries, text=newDraw, fill=white, inner sep=1pt] at (6.16, 1.81) {$4$ \normalfont(CFSG);\ $6$ (CFSG-free)};
+  \node[anchor=center, font=\scriptsize\bfseries, text=newDraw,
+        fill=newTint, draw=newFill, rounded corners=2pt, inner sep=2.5pt] at (14.25, 2.05) {$(6,7.5] \to 4$};
+
+  \node[anchor=east, align=right, font=\footnotesize\bfseries] at (-0.25, 0.84) {Non-abelian simple $G$};
+  \node[anchor=east, align=right, font=\scriptsize, text=gray!45!black] at (-0.25, 0.47) {regular \emph{or} non-regular;\ $m(G)\ge 5$};
+  \filldraw[beforeFill] (0, 0.74) rectangle (6.0, 1.12);
+  \filldraw[beforeRange] (6.0, 0.74) rectangle (7.5, 1.12);
+  \node[anchor=west, font=\scriptsize, text=gray!30!black, fill=white, inner sep=1pt] at (7.66, 0.93) {$\frac{6}{1-1/m(G)} \in (6,\,7.5]$};
+  \filldraw[afterFill] (0, 0.26) rectangle (4.0, 0.64);
+  \node[anchor=west, font=\scriptsize\bfseries, text=newDraw, fill=white, inner sep=1pt] at (4.16, 0.45) {$4$ \normalfont($r_{\mathrm{inv}}=2$, \cite{KLS11,GM12a}; all covers)};
+  \node[anchor=center, font=\scriptsize\bfseries, text=newDraw,
+        fill=newTint, draw=newFill, rounded corners=2pt, inner sep=2.5pt] at (14.25, 0.69) {$(6,7.5] \to 4$};
+
+  \begin{scope}[shift={(-5.35,-1.52)}]
+    \filldraw[beforeFill] (0, 0.0) rectangle (0.50, 0.28);
+    \node[anchor=west, font=\scriptsize] at (0.66, 0.14) {Before: derived from~\cite[Thm.~1.5]{PS24} (unconditional over $\mathbb{Q}$)};
+
+    \filldraw[afterFill] (12.80, 0.0) rectangle (13.30, 0.28);
+    \node[anchor=west, font=\scriptsize] at (13.46, 0.14) {After: Theorem~\ref{thm:A} (reg./simple: $\alpha = 2 r_{\mathrm{inv}}(G)$, ERH)};
+
+    \filldraw[beforeRange] (0, -0.46) rectangle (0.50, -0.18);
+    \node[anchor=west, font=\scriptsize] at (0.66, -0.32) {Before family range as $m(G)$ varies ($m(G) \ge 5 \implies \alpha \in (6,7.5]$)};
+
+    \filldraw[cfsFill] (12.80, -0.46) rectangle (13.30, -0.18);
+    \node[anchor=west, font=\scriptsize] at (13.46, -0.32) {Theorem~\ref{thm:A} CFSG-free bound for $A_n$ ($\alpha = 6$)};
+  \end{scope}
+\end{tikzpicture}}
+\caption{Least \emph{prime} specialization $p \ll_{G,n,m} (\log H)^{\alpha}(\log\log H)^2$ over $\mathbb{Q}$ preserving the full Galois group $G$, before and after this paper. Before (gray): derived from Paredes--Sasyk~\cite[Thm.~1.5]{PS24}, $E_{P,\mathbb{Q}}(B) \ll_{n,m} (\log H + 1)^6 B^{1/m(G)}$, against $\pi(B) \sim B/\log B$, giving $\alpha = 6/(1 - 1/m(G))$ ($12$ for $S_n$, $6n/(n-1) \in (6,7.5]$ for $A_n$, $\le 7.5$ for non-abelian simple $G$). After (green): Theorem~\ref{thm:A} (ERH alone) gives $\alpha = 2 r_{\mathrm{inv}}(G)$ for $\mathbb{Q}$-regular covers and all covers with non-abelian simple group ($4$ for simple $G$ and $A_n$ ($n \ge 5$, CFSG; $6$ CFSG-free) and $\mathbb{Q}$-regular $S_n$ ($n \neq 6$, \cite[Prop.~4.10(i)]{Tra19}); $6$ for $\mathbb{Q}$-regular $S_6$), and $\alpha = 4 r_{\mathrm{inv}}(G)$ for general non-regular covers ($8 < 12$ for non-regular $S_n$, $n \neq 6$). Irreducibility-only integer bounds are sharper~\cite{Coh81,SZ95,Deb16}; see Table~\ref{tab:before-after} for varying-$k$ bounds.}
+\label{fig:before-after}
+\end{figure}
+
+One unconditional source of quantitative bounds for prime specializations is the counting of exceptional integral specializations. Over $\mathbb{Q}$ (and over fixed number fields $k$), D\`ebes and Walkowiak~\cite{DW08} gave an explicit sieve bound on the exceptional set, later sharpened via determinant methods by Paredes and Sasyk~\cite[Thm.~1.3 and~1.5]{PS24} to
+\[
+\#\bigl\{t \in [B]_{\mathcal{O}_k} : \operatorname{Gal}(P(t,X)/k) \neq G\bigr\} \;\ll_{k,n,m}\; (\log H + 1)^6 B^{1/m(G)},
+\]
+where $[B]_{\mathcal{O}_k} := \{t \in \mathcal{O}_k : \|t\|_\infty \le B^{1/d}\}$ is the volume-normalized box of~\cite[\S2]{PS24} (with relative polynomial height $H_k(P) \le H(P)^d$) and $m(G) := \min_{U < G} [G : U]$ is the smallest index of a proper subgroup of $G$ (see also Cluckers, D\`ebes, Hendel, Nguyen, and Vermeulen~\cite{CDHNV25} for higher-dimensional irreducibility bounds). Combining~\cite[Thm.~1.5]{PS24} with the prime number theorem $\pi(B) \sim B/\log B$ implies, unconditionally over $\mathbb{Q}$, the existence of a rational prime $p$ with $\operatorname{Gal}(P(p,X)/\mathbb{Q}) \cong G$ satisfying
+\begin{equation}\label{eq:ps24-before}
+p \;\ll_{G,n,m}\; \bigl((\log H)^6 \log\log H\bigr)^{1/(1 - 1/m(G))},
+\end{equation}
+a derived baseline exponent of $12$ for $S_n$ (since $m(S_n) = 2$), $6n/(n-1) \in (6, 7.5]$ for $A_n$ ($n \ge 5$), and at most $7.5$ for every non-abelian finite simple group (since $m(G) \ge 5$). As noted in~\cite[\S1]{PS24}, the implicit $k$-constant in~\cite{PS24} is not explicit in $|D_k|$ without the Generalized Riemann Hypothesis, and congruence moduli are held fixed.
+
+For integral (not necessarily prime) specializations over $\mathbb{Q}$, Cohen~\cite{Coh81}---assuming the Riemann hypothesis for Dedekind zeta functions, as recorded in Schinzel and Zannier~\cite[p.~294]{SZ95}---obtained $|t^*| \le \max\{c s^2\log(es), (\log H)^4\}$ (stated there for simultaneous irreducibility of $s$ polynomials; $O((\log H)^4)$ for a single polynomial), whereas Schinzel and Zannier~\cite{SZ95} proved an unconditional sub-exponential bound in $\log H$. On the algebraic side, D\`ebes~\cite[\S3.1--3.3, Thm.~3.1, Add.~3.2, Cor.~3.5--3.6]{Deb16} introduced an unconditional Chinese Remainder Theorem mechanism imposing prescribed Frobenius conjugacy classes at good primes over $\mathbb{Q}$ (yielding $O_{n,m}(\log H)$ for $S_n$-irreducibility in~\cite[Cor.~3.6]{Deb16}, and polynomial-in-$\log H$ bounds for full Galois groups).
+
+We build on a single theorem recently announced by Alp\"oge and an anonymous collaborator~\cite{Alp26}: the Extended Riemann Hypothesis for Dedekind zeta functions (Section~\ref{sec:input}). Only the formal statements have been released; the proofs are not yet public. By Deuring's reduction to cyclic extensions, we need neither Artin's holomorphy conjecture nor any class-group torsion bound; moreover, over $\mathbb{Q}$ the integral specialization bounds of Theorem~\ref{thm:B} for $\mathbb{Q}$-regular covers and for arbitrary covers with non-abelian finite simple Galois group use no analytic input from~\cite{Alp26} at all.
+
+\subsection{Main results}
+
+The exponent governing our bounds is the \emph{invariable generation number} $r_{\mathrm{inv}}(G)$, the smallest integer $r \ge 0$ for which there exist conjugacy classes $C_1, \dots, C_r$ of $G$ such that every tuple $(g_1, \dots, g_r) \in C_1 \times \dots \times C_r$ generates $G$ (Definition~\ref{def:rinv}). By Kantor--Lubotzky--Shalev~\cite{KLS11} and Guralnick--Malle~\cite{GM12a}, $r_{\mathrm{inv}}(G) = 2$ for every non-abelian finite simple group (in particular $r_{\mathrm{inv}}(A_n) = 2$ for $n \ge 5$, via the Classification of Finite Simple Groups, while $r_{\mathrm{inv}}(A_n) \le 3$ elementarily without CFSG). For symmetric groups, Tracey~\cite[Prop.~4.10(i)]{Tra19} proved without the Classification of Finite Simple Groups that $r_{\mathrm{inv}}(S_n) \le 2$ for every $n \neq 6$, with $r_{\mathrm{inv}}(S_6) = 3$.
+
+Our main result constructs a prime-element specialization $\pi \in \mathcal{O}_k$ realizing $G$ together with arbitrary invertible congruences on a finite set $S$ of good primes, uniformly in $H$, $|D_k|$, $h_k$, and $\mathfrak{m}_S$. Here $\Delta_{\mathrm{bad}}(P) \in \mathcal{O}_k \setminus \{0\}$ is the explicit bad-reduction element of Lemma~\ref{lem:geom}.
+
+\begin{mainthm}[Prime-element Hilbert irreducibility]\label{thm:A}
+Let $k$, $P(T, X) \in \mathcal{O}_k[T, X]$, $n$, $m$, $h = \log H(P)$, $G$, and $r_{\mathrm{inv}}(G) \ge 1$ be as above. Let $S$ be any finite set of prime ideals of $\mathcal{O}_k$ disjoint from $\{\mathfrak{p} : \mathfrak{p} \mid |G|\cdot\Delta_{\mathrm{bad}}(P)\}$ (possibly $S = \emptyset$), and for each $v \in S$ let $e_v \ge 1$ and $b_v \in \mathcal{O}_k$ satisfy $(b_v, v) = (1)$. Set $\mathfrak{m}_S := \prod_{v \in S} v^{e_v}$ and $Q_S := \prod_{v \in S} Nv$. Then there exist effectively computable constants $C_2^{\mathrm{reg}}(G,n,m,d)$ and $C_2(G,n,m,d)$ and a prime element $\pi \in \mathcal{O}_k$---generating a prime ideal $\mathfrak{q} = (\pi)$ of $\mathcal{O}_k$, with $\pi > 0$ when $k = \mathbb{Q}$---such that $P(\pi, X)$ is separable of degree $n$ with $\operatorname{Gal}(P(\pi, X)/k) \cong G$, $\pi \equiv b_v \pmod{v^{e_v}}$ for all $v \in S$, and:
+\begin{enumerate}
+\item if $P$ is $k$-regular, or if $G$ is any non-abelian finite simple group (regular or non-regular, with $r_{\mathrm{inv}}(G) = 2$), then
+\begin{align*}
+N\mathfrak{q} &\;\le\; C_2^{\mathrm{reg}}(G,n,m,d)\, h_k^2\, (N\mathfrak{m}_S)^2 \cdot \bigl(\log Q_S + h + (\log|D_k| + 2)^2\bigr)^{2 r_{\mathrm{inv}}(G)} \\
+&\qquad \cdot \Bigl(\log(|D_k| N\mathfrak{m}_S) + \log\bigl(\log Q_S + h + \log|D_k| + 2\bigr) + 1\Bigr)^2;
+\end{align*}
+\item for arbitrary (possibly non-regular) $P$, the same bound holds with $\log Q_S + h + (\log|D_k| + 2)^2$ replaced by $\log Q_S + (h + \log|D_k| + 2)^2$ and $C_2^{\mathrm{reg}}$ by $C_2(G,n,m,d)$.
+\end{enumerate}
+In particular, over $k = \mathbb{Q}$ with $S = \emptyset$, there exists a rational prime $p$ with $\operatorname{Gal}(P(p, X)/\mathbb{Q}) \cong G$ such that
+\[
+p \;\ll_{G,n,m}\; (\log H)^4 (\log\log H)^2
+\]
+for every non-abelian finite simple group $G$ (in particular $A_n$ for $n \ge 5$, regular or non-regular, via CFSG), every $\mathbb{Q}$-regular $A_3$ and $A_4$, and every $\mathbb{Q}$-regular $S_n$ with $n \neq 6$ (CFSG-free via~\cite{Tra19}), and $p \ll_{n,m} (\log H)^6 (\log\log H)^2$ for $\mathbb{Q}$-regular $S_6$ and CFSG-free for all (regular or non-regular) $A_n$ ($n \ge 5$).
+\end{mainthm}
+
+Theorem~\ref{thm:A} is proved as Theorem~\ref{thm:hit-prime}. Compared with the unconditional baseline~\eqref{eq:ps24-before} derived from~\cite[Thm.~1.5]{PS24}, Theorem~\ref{thm:A} cuts the $\log H$ exponent from $12$ to $4$ for $\mathbb{Q}$-regular $S_n$ ($n \neq 6$) (and to $8$ even for non-regular $S_n$, $n \neq 6$), from $12$ to $6$ for $\mathbb{Q}$-regular $S_6$, and from $6n/(n-1) \in (6, 7.5]$ (respectively $\le 7.5$) to $4$ for all covers with group $A_n$ ($n \ge 5$) or any non-abelian finite simple group $G$ (Figure~\ref{fig:before-after}), while making the dependence on $|D_k|$, $h_k$, and $\mathfrak{m}_S$ explicit with effectively computable constants. Unlike~\eqref{eq:ps24-before} over $\mathbb{Q}$, Theorem~\ref{thm:A} genuinely uses Theorem~\ref{thm:erh} through the ray-class prime step (Remark~\ref{rem:ray-class}).
+
+Dropping the primality requirement yields an explicit integral specialization bound extending D\`ebes's CRT mechanism~\cite{Deb16} uniformly across varying base fields $k$ and non-regular arithmetic monodromy.
+
+\begin{mainthm}[Integral Hilbert irreducibility]\label{thm:B}
+Let $k$, $P(T, X) \in \mathcal{O}_k[T, X]$, $n$, $m$, $h = \log H(P)$, $G$, and $r_{\mathrm{inv}}(G) \ge 1$ be as in Theorem~\ref{thm:A}. Then there exists an integral specialization $t_0 \in \mathcal{O}_k$ such that $P(t_0, X)$ is separable of degree $n$ with $\operatorname{Gal}(P(t_0, X)/k) \cong G$ and:
+\begin{enumerate}
+\item if $P$ is $k$-regular, or if $G$ is any non-abelian finite simple group (regular or non-regular, with $r_{\mathrm{inv}}(G) = 2$), then
+\[
+\|t_0\|_\infty \;\le\; C_1^{\mathrm{reg}}(G,n,m,d)\, |D_k|^{1/2} \cdot \bigl(h + (\log|D_k| + 2)^2\bigr)^{r_{\mathrm{inv}}(G)/d};
+\]
+\item for arbitrary (possibly non-regular) $P$,
+\[
+\|t_0\|_\infty \;\le\; C_1(G,n,m,d)\, |D_k|^{1/2} \cdot \bigl(h + \log|D_k| + 2\bigr)^{2 r_{\mathrm{inv}}(G)/d},
+\]
+\end{enumerate}
+where $C_1^{\mathrm{reg}}(G,n,m,d)$ and $C_1(G,n,m,d)$ are effectively computable and polynomial in $(|G|, n, m)$ when $d$ and $r_{\mathrm{inv}}(G)$ are fixed (with degree controlled explicitly by $r_{\mathrm{inv}}(G)$). Over $\mathbb{Q}$, Part~(1) uses no analytic input from~\cite{Alp26} and gives $|t_0| \ll_{G,n,m} (\log H)^2$ for every non-abelian finite simple group (in particular $A_n$ for $n \ge 5$, regular or non-regular, via CFSG), every regular $A_3$ and $A_4$, and every regular $S_n$ with $n \neq 6$ (CFSG-free), and $|t_0| \ll_{n,m} (\log H)^3$ for regular $S_6$ and CFSG-free for all (regular or non-regular) $A_n$ ($n \ge 5$).
+\end{mainthm}
+
+Theorem~\ref{thm:B} is proved as Theorem~\ref{thm:hit-int} (with the unconditional $\mathbb{Q}$-regular and simple-group mechanism detailed in Remark~\ref{rem:uncond-Q}).
+
+Finally, combining Theorem~\ref{thm:A} and Theorem~\ref{thm:B} with Beckmann's inertia theorem~\cite{Bec91} and the Hilbert--Grunwald specialization framework of D\`ebes--Ghazi~\cite{DG12}, D\`ebes~\cite{Deb17}, K\"onig--Legrand--Neftin~\cite{KLN19}, K\"onig--Neftin~\cite{KN23}, and Motte~\cite{Mot23} gives explicit polynomial discriminant bounds for the Grunwald problem on regular (possibly non-solvable) covers, handling both unramified and totally tamely ramified local prescriptions on arbitrary sparse sets $S$. (In the companion paper~\cite{Goe26}, we treat solvable groups by cohomological lifting with near-minimal discriminants; for non-solvable groups, regular specialization provides a complementary geometric route, alongside the qualitative advances of Jaswal~\cite{Jas26} for $A_6$ and Boughattas--Neftin~\cite{BN26}.)
+
+\begin{mainthm}[Effective Grunwald--Wang for regular covers]\label{thm:C}
+Let $f : Y \to \mathbb{P}^1_k$ be a $k$-regular Galois cover with finite group $G$ ($|G| \ge 2$), whose function field $k(Y)$ is the splitting field over $k(T)$ of an irreducible polynomial $P(T, X) \in \mathcal{O}_k[T, X]$ with squarefree discriminant-support polynomial $B_0(T)$ (whose zero set contains the finite branch locus) of degree $b \in [1, (2n-1)m]$, maximum finite branch inertia order $e_{\max}$, and bad-place set $S_{\mathrm{bad}}(P)$ (Section~\ref{sec:grunwald}). Let $S = S_{\mathrm{unr}} \sqcup S_{\mathrm{ram}}$ be any finite set of finite places of $k$ disjoint from $S_{\mathrm{bad}}(P)$, with $Q_S := \prod_{v \in S} Nv$ and $Q_{\mathrm{ram}} := \prod_{v \in S_{\mathrm{ram}}} Nv$. Prescribe at each $v \in S_{\mathrm{unr}}$ an arbitrary unramified cyclic local extension $L_v/k_v$ with Frobenius class $C_v \subset G$, and at each $v \in S_{\mathrm{ram}}$ any totally tamely ramified cyclic extension $L_v/k_v$ of degree $e_v$ ($Nv \equiv 1 \pmod{e_v}$) matching the inertia order of a $k_v$-rational branch point $b_v \in \{B_0(T) = 0\}(k_v)$ lifting to $Y(k_v)$. Then:
+\begin{enumerate}
+\item there exists $t_0 \in \mathcal{O}_k$ whose specialized splitting field $L = L_{t_0}/k$ is a $G$-extension matching $L_v/k_v$ at every $v \in S$, with explicit polynomial-in-$(Q_S Q_{\mathrm{ram}})$ discriminant bound
+\[
+|D_L| \;\ll_{Y, k}\; (Q_S Q_{\mathrm{ram}})^{b|G|(1 - 1/e_{\max})}\cdot \bigl(\log(Q_S + 2)\bigr)^{r_{\mathrm{inv}}(G)\, b|G|(1 - 1/e_{\max})}
+\]
+for fixed $Y/k$ and varying $S$ (and fully explicit in $|D_k|$ and $H(P)$ in Theorem~\ref{thm:grunwald});
+\item if $f$ is a $3$-branch-point regular cover branched only inside $\{0, 1, \infty\}$ with inertia orders $e(0), e(1)$ over $0, 1$ (for instance the Galois closure of the normalized degree-$n$ trinomial cover $(n-1)X^n - n X^{n-1} + T = 0$ for $S_n$, $n \ge 3$, with $e(0) = n-1$ and $e(1) = 2$, or Thompson's rational $(2A, 3B, 29A)$ model for the Monster~\cite[Ch.~I]{MM18}), the exponent $b(1 - 1/e_{\max})$ sharpens to $2 - 1/e(0) - 1/e(1)$;
+\item when $b_v \not\equiv 0 \pmod v$ for all $v \in S_{\mathrm{ram}}$, the same local prescriptions are realized by a prime element $\pi \in \mathcal{O}_k$ bounded by Theorem~\ref{thm:A} (with $N\mathfrak{m}_S = Q_S Q_{\mathrm{ram}}$); moreover, the theorem extends to non-regular covers under Frobenius compatibility on $S_{\mathrm{unr}}$ and complete splitting of $k_0$ on $S_{\mathrm{ram}}$.
+\end{enumerate}
+\end{mainthm}
+
+Theorem~\ref{thm:C} is proved as Theorem~\ref{thm:grunwald}.
+
+\begin{table}[tb]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.28}
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{0.20\textwidth} >{\raggedright\arraybackslash}p{0.35\textwidth} >{\raggedright\arraybackslash}p{0.36\textwidth} @{}}
+\toprule
+Question & Before this paper & This paper \\
+\midrule
+Least \emph{prime} specialization with full Galois group $G$ (and congruences mod $\mathfrak{m}_S$)
+& Unconditional over $\mathbb{Q}$ (derived from~\cite[Thm.~1.5]{PS24}): $p \ll \bigl((\log H)^6 \log\log H\bigr)^{1/(1-1/m(G))}$ ($\log H$-exponent $12$ for $S_n$, $\le 7.5$ for non-abelian simple $G$ and $A_n$ with $n \ge 5$); $k$-dependence explicit in $|D_k|$ only under GRH~\cite[\S1]{PS24}
+& Theorem~\ref{thm:A} (ERH alone): explicit $N\mathfrak{q}$ uniform in $(|D_k|, h_k, \mathfrak{m}_S, H)$, regular and non-regular; over $\mathbb{Q}$ ($S=\emptyset$), $p \ll (\log H)^4(\log\log H)^2$ for non-abelian simple $G$ and $A_n$ ($n \ge 5$, all covers, CFSG) and $\mathbb{Q}$-regular $S_n$ ($n\neq 6$, \cite{Tra19}); exponent $6$ for $\mathbb{Q}$-regular $S_6$ and CFSG-free $A_n$ ($n \ge 5$, all covers); exponent $8 < 12$ even for non-regular $S_n$ ($n \neq 6$) \\
+\addlinespace[4pt]
+Least \emph{integral} specialization $t_0 \in \mathcal{O}_k$ with full group $G$
+& Over $\mathbb{Q}$: CRT good-prime mechanism~\cite[Thm.~3.1, Add.~3.2]{Deb16} gives $(\log H)^{O_G(1)}$ unconditionally ($O_{n,m}(\log H)$ for $S_n$ irreducibility, \cite[Cor.~3.6]{Deb16}); ERH $(\log H)^4$ for irreducibility~\cite{Coh81,SZ95}; counting bounds~\cite{DW08,PS24,CDHNV25}
+& Theorem~\ref{thm:B}: explicit $\|t_0\|_\infty$ over varying $k$: $|D_k|^{1/2}\bigl(h+(\log|D_k|+2)^2\bigr)^{r_{\mathrm{inv}}(G)/d}$ for regular/simple covers and $|D_k|^{1/2}(h+\log|D_k|+2)^{2 r_{\mathrm{inv}}(G)/d}$ in general, with constants polynomial in $(|G|,n,m)$ for fixed $d, r_{\mathrm{inv}}(G)$; unconditional over $\mathbb{Q}$ for regular and simple-group covers ($|t_0| \ll (\log H)^2$ for non-abelian simple $G$, all $A_n$ with $n \ge 5$, and $\mathbb{Q}$-regular $S_n$ with $n \neq 6$) \\
+\addlinespace[4pt]
+Effective Grunwald--Wang for regular covers $Y \to \mathbb{P}^1_k$ (incl.\ non-solvable $G$)
+& Unramified local data on contiguous good-prime intervals with discriminant bounds~\cite{DG12,Deb17,Mot23}; qualitative $A_6/\mathbb{Q}$~\cite{Jas26} and non-solvable homogeneous spaces~\cite{BN26}; local specialization studies~\cite{KLN19,KN23}
+& Theorem~\ref{thm:C}: explicit polynomial-in-$(Q_S Q_{\mathrm{ram}})$ discriminant bounds for arbitrary sparse $S = S_{\mathrm{unr}} \sqcup S_{\mathrm{ram}}$ (unramified \emph{and} admissible totally tamely ramified data), sharpened for $3$-branch-point $\{0,1,\infty\}$ covers ($S_n$, Monster $\mathbb{M}$), with prime-element and non-regular variants \\
+\bottomrule
+\end{tabular}
+\vspace{6pt}
+\caption{Summary of effective Hilbert irreducibility and regular Grunwald--Wang bounds before and after this paper. Here $H = H(P)$ is the height of $P(T,X) \in \mathcal{O}_k[T,X]$, $h = \log H$, $m(G)$ is the minimal index of a proper subgroup of $G$, $r_{\mathrm{inv}}(G)$ is the invariable generation number (Definition~\ref{def:rinv}), and $Q_S, Q_{\mathrm{ram}}$ are the norm products over the prescribed finite places. Only the Extended Riemann Hypothesis~\cite{Alp26} is used (no Artin holomorphy and no class-group torsion); Theorem~\ref{thm:B} over $\mathbb{Q}$ in the regular and simple-group cases is unconditional.}
+\label{tab:before-after}
+\end{table}
+
+\subsection{Method and organization}
+
+The construction rests on four ingredients, illustrated in Figure~\ref{fig:hit-pipeline}. First, Deuring's reduction to cyclic extensions turns the Extended Riemann Hypothesis for Dedekind zeta functions into an effective Chebotarev theorem with an avoided prime set and a lower norm threshold $B$, using only Hecke $L$-functions (Section~\ref{sec:input}). Second, invariable generation reduces the global condition $\operatorname{Gal}(P(t,X)/k) = G$ to prescribing Frobenius classes at just $r = r_{\mathrm{inv}}(G)$ distinct good primes (Section~\ref{sec:rinv}). Third, explicit height bounds via Hadamard's inequality and Landau's Mahler-measure bound control the bad-reduction locus $\Delta_{\mathrm{bad}}(P)$ and the constant-field discriminant $|D_{k_0}|$, while Weil's curve bound applied to the $g$-twisted special fiber $\mathcal{Y}_1^{(g)}/\mathbb{F}_{\mathfrak{p}}$ produces Frobenius-prescribing residues $a_i \in \mathbb{F}_{\mathfrak{p}_i}^\times$ above an explicit threshold $B_{\mathrm{Weil}}(G,n,m)$ (Section~\ref{sec:geom}). Fourth, gluing these congruences by the Chinese Remainder Theorem yields either a small integral specialization via Minkowski's second theorem (Theorem~\ref{thm:B}) or a prime element via the abelian ray-class Chebotarev theorem (Theorem~\ref{thm:A}, Section~\ref{sec:hit}). Adding local congruences modulo $v$ (for unramified places) and modulo $v^2$ (for totally tamely ramified places via Beckmann's inertia theorem) yields Theorem~\ref{thm:C} (Section~\ref{sec:grunwald}). Section~\ref{sec:discussion} discusses open questions, and Appendix~\ref{app:rinv} gives self-contained elementary proofs of the invariable generation bounds.
+
+\section{The analytic input and effective Chebotarev bounds}\label{sec:input}
+
+As noted in Section~\ref{sec:intro}, the sole analytic input from~\cite{Alp26} is the Extended Riemann Hypothesis for Dedekind zeta functions; via Deuring's reduction to cyclic extensions~\cite{LO77}, our effective Chebotarev estimate requires only the Riemann hypothesis for finite-order Hecke $L$-functions (and the $\mathbb{Q}$-regular and simple-group cases of Theorem~\ref{thm:B} over $\mathbb{Q}$ are completely unconditional; see Remark~\ref{rem:uncond-Q}).
+
+For any number field $F$, write $\zeta_F$ for its Dedekind zeta function, $D_F$ for its absolute discriminant, $\mathcal{O}_F$ for its ring of integers, and $N\mathfrak{p} := N_{F/\mathbb{Q}}(\mathfrak{p})$ for the absolute norm of a nonzero ideal $\mathfrak{p} \subset \mathcal{O}_F$.
+
+\begin{theorem}[Alp\"oge and an anonymous collaborator~\cite{Alp26}]\label{thm:erh}
+For every number field $F$, the function $(s-1)\zeta_F(s)$ extends to an entire function $Z_F$, and every zero $s$ of $Z_F$ with $\operatorname{Re}(s) > 0$ satisfies $\operatorname{Re}(s) = \tfrac12$.
+\end{theorem}
+
+\begin{proposition}[RH for Hecke $L$-functions of finite order]\label{prop:hecke-rh}
+Let $E/F$ be a finite abelian extension of number fields and let $\chi \neq \mathbf{1}$ be a character of $\operatorname{Gal}(E/F)$, viewed as a primitive Hecke character of $F$ of finite order with conductor $\mathfrak{f}(\chi)$. Then $L(s,\chi)$ is entire, satisfies the functional equation with conductor $A(\chi) := |D_F|\, N_{F/\mathbb{Q}}(\mathfrak{f}(\chi))$, and has every zero $s$ in $\operatorname{Re}(s) > 0$ on the line $\operatorname{Re}(s) = \tfrac12$.
+\end{proposition}
+
+\begin{proof}
+By Hecke's theorem (see~\cite{IK04}), $L(s,\chi)$ extends to an entire function and satisfies the functional equation with conductor $A(\chi)$. By class field theory, $Z_E(s) = Z_F(s)\prod_{\chi \neq \mathbf{1}} L(s,\chi)$ holds for $\operatorname{Re}(s) > 1$ and hence, as every factor is entire, on all of $\mathbb{C}$. Any zero $s_0$ of $L(s,\chi)$ with $\operatorname{Re}(s_0) > 0$ is therefore a zero of $Z_E(s)$, so Theorem~\ref{thm:erh} for $E$ yields $\operatorname{Re}(s_0) = \tfrac12$.
+\end{proof}
+
+We now derive the effective Chebotarev theorem with an avoided prime set and a lower norm threshold $B$ that drives Sections~\ref{sec:hit} and~\ref{sec:grunwald}. Unlike non-abelian Artin $L$-function formulations, Deuring's reduction keeps the argument entirely within abelian extensions and Hecke $L$-functions, recovering the exact polynomial dependence on the extension degree $e$ and conductor parameter $\mathcal{M}(E/k)$ needed in our applications (compare~\cite{LO77,Bac90,BaSo96} and the companion paper~\cite{Goe26}).
+
+\begin{lemma}[Deuring--Bach--Fej\'er Chebotarev avoiding a bad set]\label{lem:cheb}
+Let $E/k$ be a finite Galois extension of number fields with $[k:\mathbb{Q}] = d$, Galois group $\Gamma = \operatorname{Gal}(E/k)$ of order $e = |\Gamma|$, and let $\bar{C} \subset \Gamma$ be a conjugacy class. Define the logarithmic ramification-conductor parameter
+\[
+\mathcal{M}(E/k) \;:=\; \log |D_k| + \sum_{\mathfrak{p} \in \mathrm{Ram}(E/k)} \log N\mathfrak{p} + d\log(2e).
+\]
+Let $\mathcal{S}$ be any finite set of prime ideals of $\mathcal{O}_k$ containing $\mathrm{Ram}(E/k)$, with $L(\mathcal{S}) := \sum_{\mathfrak{p} \in \mathcal{S}} \log N\mathfrak{p}$, and let $B \ge 2$ be any real threshold. Then there exists an absolute, effectively computable constant $c_{\mathrm{Ch}} \ge 16$ such that for every
+\[
+X \;\ge\; c_{\mathrm{Ch}} \Bigl( e^2 \mathcal{M}(E/k)^2 + e \bigl(L(\mathcal{S}) + dB\bigr) \Bigr),
+\]
+there exists a prime ideal $\mathfrak{p}$ of $\mathcal{O}_k$ satisfying $\mathfrak{p} \notin \mathcal{S}$, $B < N\mathfrak{p} \le X$, and $\operatorname{Frob}_{\mathfrak{p}}(E/k) = \bar{C}$.
+\end{lemma}
+
+\begin{proof}
+Fix an element $g \in \bar{C}$, let $H := \langle g \rangle \le \Gamma$ be the cyclic subgroup of order $m_g := \operatorname{ord}(g) \mid e$, and let $F := E^H$ be its fixed field. Then $[F:k] = e/m_g$, $[F:\mathbb{Q}] = d e / m_g$, and $E/F$ is cyclic (hence abelian) with Galois group $H$.
+
+We first bound the conductor $A(\chi) = |D_F| N_{F/\mathbb{Q}}(\mathfrak{f}(\chi))$ of every character $\chi \in \widehat{H}$. Because $F \subseteq E$, every prime $\mathfrak{p}$ ramifying in $F/k$ lies in $\mathrm{Ram}(E/k)$, and for every prime $\mathfrak{P} \mid \mathfrak{p}$ of $F$ above a rational prime $p$ the ramification index $e(\mathfrak{P}/\mathfrak{p})$ divides the ramification index of $E/k$ at $\mathfrak{p}$ and hence divides $e$. By Dedekind's different bound~\cite[Prop.~4--5]{Ser81},
+\[
+v_{\mathfrak{p}}(\mathfrak{d}_{F/k}) \;\le\; \sum_{\mathfrak{P} \mid \mathfrak{p}} f(\mathfrak{P}/\mathfrak{p}) \Bigl(e(\mathfrak{P}/\mathfrak{p}) - 1 + e(\mathfrak{P}/\mathfrak{p})\, e(\mathfrak{p}/p)\, v_p(e)\Bigr) \;\le\; \frac{e}{m_g}\bigl(1 + e(\mathfrak{p}/p)\, v_p(e)\bigr).
+\]
+Multiplying by $\log N\mathfrak{p}$, summing over $\mathfrak{p} \in \mathrm{Ram}(E/k)$, and using $\sum_{\mathfrak{p} \mid p} e(\mathfrak{p}/p)\log N\mathfrak{p} = d\log p$ gives
+\[
+\log |D_F| \;=\; \frac{e}{m_g}\log |D_k| + \log N_{k/\mathbb{Q}}(\mathfrak{d}_{F/k}) \;\le\; \frac{e}{m_g}\mathcal{M}(E/k).
+\]
+Similarly, for each $\chi \in \widehat{H}$ and each prime $\mathfrak{P} \mid \mathfrak{f}(\chi)$ of $F$ lying over $\mathfrak{p} \in \mathrm{Ram}(E/k)$ and a rational prime $p$, let $H_0 \ge H_1 \ge \cdots$ be the lower ramification groups of $E/F$ at $\mathfrak{P}$. Since $|H_i| \le 2(|H_i|-1)$ whenever $|H_i| \ge 2$ and $\sum_{i \ge 1}(|H_i|-1) \le |H_0|\,e(\mathfrak{P}/p)\,v_p(|H_0|)$ by Dedekind--Hensel, the Artin conductor exponent satisfies
+\[
+v_{\mathfrak{P}}(\mathfrak{f}(\chi)) \;\le\; 1 + \frac{1}{|H_0|}\sum_{i \ge 1,\, |H_i| \ge 2} |H_i| \;\le\; 1 + 2\, e(\mathfrak{P}/p)\, v_p(m_g).
+\]
+Summing $v_{\mathfrak{P}}(\mathfrak{f}(\chi))\log N_{F/\mathbb{Q}}(\mathfrak{P})$ over all $\mathfrak{P} \mid \mathfrak{f}(\chi)$, using $\sum_{\mathfrak{P} \mid \mathfrak{p}} f(\mathfrak{P}/\mathfrak{p}) \le e/m_g$ together with $\sum_{\mathfrak{P} \mid p} e(\mathfrak{P}/p)\log N_{F/\mathbb{Q}}(\mathfrak{P}) = [F:\mathbb{Q}]\log p = (de/m_g)\log p$, yields
+\[
+\log N_{F/\mathbb{Q}}(\mathfrak{f}(\chi)) \;\le\; \frac{e}{m_g}\sum_{\mathfrak{p} \in \mathrm{Ram}(E/k)} \log N\mathfrak{p} + 2d\frac{e}{m_g}\log m_g \;\le\; 2\frac{e}{m_g}\mathcal{M}(E/k).
+\]
+Combining the two bounds, every $\chi \in \widehat{H}$ satisfies
+\begin{equation}\label{eq:cheb-cond}
+\log A(\chi) \;\le\; 3\frac{e}{m_g}\mathcal{M}(E/k).
+\end{equation}
+
+Now apply Mellin inversion with the Bach--Fej\'er kernel $X^s/(s(s+1))$ to $-\frac{L'}{L}(s,\chi)$ on $\operatorname{Re}(s) = 2$ and shift the contour to $\operatorname{Re}(s) = -\tfrac12$ (cf.~\cite{LO77,Bac90}). By Theorem~\ref{thm:erh} and Proposition~\ref{prop:hecke-rh}, every nontrivial zero $\rho_\chi = \tfrac12 + i\gamma_\chi$ of $L(s,\chi)$ lies on $\operatorname{Re}(s) = \tfrac12$, so
+\[
+\sum_{\substack{\mathfrak{P} \nmid \mathfrak{f}(\chi) \\ N\mathfrak{P}^j \le X}} \left(1 - \frac{N\mathfrak{P}^j}{X}\right)\chi(\mathfrak{P})^j \log N\mathfrak{P} \;=\; \delta_{\chi=\mathbf{1}}\frac{X}{2} - \sum_{\rho_\chi} \frac{X^{\rho_\chi}}{\rho_\chi(\rho_\chi+1)} + O\!\bigl(\log A(\chi) + [F:\mathbb{Q}]\log X\bigr),
+\]
+where the residue at $s=0$ (as $L(s,\chi)$ has a zero of order at most $[F:\mathbb{Q}]$ at $s=0$, giving $-L'/L$ a simple pole with residue of magnitude at most $[F:\mathbb{Q}]$, hence a double pole of the integrand at $s=0$) contributes $O(\log A(\chi) + [F:\mathbb{Q}]\log X)$ and the $\operatorname{Re}(s) = -\tfrac12$ integral contributes $O(\log A(\chi) + [F:\mathbb{Q}])$. By the standard zero-counting estimate $N(T+1,\chi) - N(T,\chi) \ll \log A(\chi) + [F:\mathbb{Q}]\log(|T|+2)$, we have
+\[
+\left|\sum_{\rho_\chi}\frac{X^{\rho_\chi}}{\rho_\chi(\rho_\chi+1)}\right| \;\le\; X^{1/2}\sum_{\rho_\chi}\frac{1}{\tfrac14 + \gamma_\chi^2} \;\ll\; X^{1/2}\bigl(\log A(\chi) + [F:\mathbb{Q}]\bigr) \;\ll\; \frac{e}{m_g} X^{1/2}\mathcal{M}(E/k),
+\]
+using~\eqref{eq:cheb-cond} and $[F:\mathbb{Q}] = de/m_g \le (e/m_g)\mathcal{M}(E/k)/\log 2$. Note also that $X \ge c_{\mathrm{Ch}} dB \ge 32$, so $\log X \le X^{1/2}$ and the $s=0$ residue is absorbed into the same bound.
+
+Multiply by $\frac{1}{m_g}\overline{\chi(g)}$ and sum over all $\chi \in \widehat{H}$. By character orthogonality, every prime $\mathfrak{P}$ of $F$ unramified in $E/F$ receives weight $\mathbf{1}_{\operatorname{Frob}_{\mathfrak{P}}^j = g}$, while every ramified prime $\mathfrak{P} \in \mathrm{Ram}(E/F)$ receives weight of modulus at most $1$. We remove four exceptional contributions:
+\begin{enumerate}
+\item \emph{Ramified primes of $E/F$:} each $\mathfrak{P} \in \mathrm{Ram}(E/F)$ lies above some $\mathfrak{p} \in \mathrm{Ram}(E/k)$, so $|\mathrm{Ram}(E/F)| \le (e/m_g)|\mathrm{Ram}(E/k)| \le (e/m_g)\mathcal{M}(E/k)/\log 2$, and the prime-power sum over $\mathfrak{P} \in \mathrm{Ram}(E/F)$ is at most $|\mathrm{Ram}(E/F)|\log X \ll (e/m_g)X^{1/2}\mathcal{M}(E/k)$.
+\item \emph{Prime powers $j \ge 2$:} each prime $\mathfrak{P}$ with $N\mathfrak{P} \le X^{1/2}$ contributes at most $\log X$ across all $j \ge 2$, and $\pi_F(X^{1/2}) \le [F:\mathbb{Q}]\pi(X^{1/2}) \ll (de/m_g)X^{1/2}/\log X$, giving total contribution $O((e/m_g)dX^{1/2})$.
+\item \emph{Primes of $F$ of inertia degree $f(\mathfrak{P}/\mathfrak{p}) \ge 2$ over $k$ ($j = 1$):} every such prime lies above a prime $\mathfrak{p}$ of $k$ with $N\mathfrak{p} \le X^{1/2}$; since $\sum_{\mathfrak{P} \mid \mathfrak{p}} f(\mathfrak{P}/\mathfrak{p}) \le e/m_g$, their total contribution is at most $(e/m_g)\sum_{N\mathfrak{p} \le X^{1/2}} \log N\mathfrak{p} \le (e/m_g)d\,\theta(X^{1/2}) \ll (e/m_g)dX^{1/2}$.
+\item \emph{Degree-$1$ primes of $F/k$ over $\mathfrak{p} \in \mathcal{S}$ or $N\mathfrak{p} \le B$:} at most $e/m_g$ primes of $F$ lie over each $\mathfrak{p}$ of $k$, so their contribution is at most $(e/m_g)\bigl(L(\mathcal{S}) + \sum_{N\mathfrak{p} \le B}\log N\mathfrak{p}\bigr) \le (e/m_g)\bigl(L(\mathcal{S}) + c_1 dB\bigr)$ by Chebyshev's bound $\theta(B) \le c_1 B$.
+\end{enumerate}
+Subtracting these four contributions leaves only primes $\mathfrak{P}$ of $F$ of relative degree $1$ over a prime $\mathfrak{p} \notin \mathcal{S}$ of $k$ with $B < N\mathfrak{p} = N\mathfrak{P} \le X$ and $\operatorname{Frob}_{\mathfrak{P}}(E/F) = g$, giving
+\[
+\sum_{\substack{B < N\mathfrak{p} \le X,\, \mathfrak{p} \notin \mathcal{S} \\ \mathfrak{P} \mid \mathfrak{p},\, f(\mathfrak{P}/\mathfrak{p}) = 1,\, \operatorname{Frob}_{\mathfrak{P}}(E/F) = g}} \left(1 - \frac{N\mathfrak{p}}{X}\right)\log N\mathfrak{p} \;\ge\; \frac{1}{m_g}\biggl[\frac{X}{2} - C_1 e X^{1/2}\mathcal{M}(E/k) - e\bigl(L(\mathcal{S}) + c_1 dB\bigr)\biggr]
+\]
+for an absolute effectively computable constant $C_1 \ge 1$. Taking $c_{\mathrm{Ch}} := \max(16 C_1^2, 16, 8 c_1)$ makes the right-hand side strictly positive whenever $X$ satisfies the stated inequality. Any resulting prime $\mathfrak{P} \mid \mathfrak{p}$ has $f(\mathfrak{P}/\mathfrak{p}) = 1$ and $\mathfrak{p} \notin \mathcal{S} \supseteq \mathrm{Ram}(E/k)$, so $\operatorname{Frob}_{\mathfrak{p}}(E/k)$ is the $\Gamma$-conjugacy class of $\operatorname{Frob}_{\mathfrak{P}}(E/F) = g$, namely $\bar{C}$.
+\end{proof}
+
+\begin{remark}[Abelian ray-class refinement]\label{rem:ray-class}
+When $E = H_{\mathfrak{m}}/k$ is the ray class field of $k$ modulo a nonzero integral ideal $\mathfrak{m} \subset \mathcal{O}_k$ (or the narrow ray class field $H_{\mathfrak{m}\infty}/k$ when archimedean sign conditions are imposed), the extension $E/k$ is already abelian with Galois group $\Gamma_{\mathfrak{m}}$ and every irreducible character $\chi \in \widehat{\Gamma}_{\mathfrak{m}}$ is $1$-dimensional of conductor dividing $\mathfrak{m}$. Hence $\log A(\chi) \le \log(|D_k| N\mathfrak{m})$ directly, with no wild-ramification $d\log e$ term. Applying the abelian Bach--Fej\'er calculation above directly over $k$ (summing over all $\chi \in \widehat{\Gamma}_{\mathfrak{m}}$ with weights $|\Gamma_{\mathfrak{m}}|^{-1}\overline{\chi(\mathcal{C})}$, with $B = 2$ and $\mathcal{S} = \{\mathfrak{p} : \mathfrak{p} \mid \mathfrak{m}\}$, noting that $|\Gamma_{\mathfrak{m}}|\bigl(L(\mathcal{S}) + 2d\bigr) \le |\Gamma_{\mathfrak{m}}|(\log N\mathfrak{m} + 2d) \le 2|\Gamma_{\mathfrak{m}}|^2(\log(|D_k|N\mathfrak{m}) + d)^2$) yields an unramified prime ideal $\mathfrak{q} \nmid \mathfrak{m}$ in any prescribed ray class $\mathcal{C} \in \Gamma_{\mathfrak{m}}$ with
+\[
+N\mathfrak{q} \;\le\; c'_{\mathrm{Ch}}\, |\Gamma_{\mathfrak{m}}|^2 \bigl(\log(|D_k| N\mathfrak{m}) + d\bigr)^2,
+\]
+where $c'_{\mathrm{Ch}} := 3 c_{\mathrm{Ch}}$, matching Bach--Sorenson~\cite{BaSo96} over $\mathbb{Q}$ and generalizing it uniformly to arbitrary number fields $k$.
+\end{remark}
+
+\section{Invariable generation of finite groups}\label{sec:rinv}
+
+To force the specialized Galois group of a polynomial $P(t_0, X)$ to equal the full arithmetic Galois group $G$, our construction imposes Frobenius conjugacy classes at distinct primes of good reduction. The number of primes required---and hence the exponent of $\log H(P)$ in Theorems~\ref{thm:A} and~\ref{thm:B}---is governed by the invariable generation number of $G$.
+
+\begin{definition}[Invariable generation number]\label{def:rinv}
+For a finite group $G$, let $\mathrm{Cl}(G)$ denote its set of conjugacy classes. The \emph{invariable generation number} $r_{\mathrm{inv}}(G)$ is the smallest integer $r \ge 0$ for which there exist conjugacy classes $C_1, \dots, C_r \in \mathrm{Cl}(G)$ such that every tuple $(g_1, \dots, g_r) \in C_1 \times \dots \times C_r$ satisfies $\langle g_1, \dots, g_r \rangle = G$; equivalently, no proper subgroup $H < G$ intersects every $C_i$ ($1 \le i \le r$).
+\end{definition}
+
+The proposition below collects the universal and family-specific bounds on $r_{\mathrm{inv}}(G)$ used in Sections~\ref{sec:hit} and~\ref{sec:grunwald}.
+
+\begin{proposition}[Universal and explicit bounds on $r_{\mathrm{inv}}(G)$]\label{prop:rinv}
+The invariable generation number satisfies the following bounds.
+\begin{enumerate}
+\item \emph{(Arbitrary finite groups.)} We have $r_{\mathrm{inv}}(\{1\}) = 0$, $r_{\mathrm{inv}}(G) = 1$ if and only if $G \neq \{1\}$ is cyclic, and in general $r_{\mathrm{inv}}(G) \le |\mathrm{Cl}(G)| - 1 < |G|$; moreover, $r_{\mathrm{inv}}(G) \le \log_2 |G|$ by Kantor--Lubotzky--Shalev~\cite[Thm.~1.1]{KLS11}.
+\item \emph{(Finite solvable groups.)} Every finite solvable group $G$ satisfies
+\[
+r_{\mathrm{inv}}(G) \;\le\; \ell_{\mathrm{chief}}(G) \;\le\; \Omega(|G|) \;\le\; \log_2 |G|,
+\]
+where $\ell_{\mathrm{chief}}(G)$ is the length of a chief series of $G$ and $\Omega(|G|)$ is the number of prime factors of $|G|$ counted with multiplicity.
+\item \emph{(Symmetric groups $S_n$, $n \ge 1$.)} By Tracey~\cite[Prop.~4.10(i)]{Tra19} (proved without the Classification of Finite Simple Groups), $r_{\mathrm{inv}}(S_n) \le 2$ for every $n \neq 6$ (with equality for all $n \ge 3$, $n \neq 6$), while $r_{\mathrm{inv}}(S_6) = 3$. A self-contained elementary proof of $r_{\mathrm{inv}}(S_n) \le 3$ for all $n \ge 1$ (and $r_{\mathrm{inv}}(S_n) = 2$ for $n \in \{3, 4\}$ and every odd prime $n = p$) is recorded in Appendix~\ref{app:rinv}.
+\item \emph{(Alternating groups $A_n$, $n \ge 1$.)} Without the Classification of Finite Simple Groups, $r_{\mathrm{inv}}(A_n) \le 3$ for every $n \ge 1$ and $r_{\mathrm{inv}}(A_4) = 2$ (Appendix~\ref{app:rinv}). Via part~(5), $r_{\mathrm{inv}}(A_n) \le 2$ for all $n \ge 1$ (with equality for all $n \ge 4$).
+\item \emph{(Non-abelian finite simple groups.)} Every non-abelian finite simple group $G$ satisfies $r_{\mathrm{inv}}(G) = 2$ (Kantor--Lubotzky--Shalev~\cite[Thm.~1.3]{KLS11}; Guralnick--Malle~\cite[Thm.~1.3]{GM12a}; see also~\cite{GM12b}).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For~(1), the cases $r_{\mathrm{inv}}(G) \in \{0, 1\}$ are immediate. By Jordan's theorem~\cite{Jor72}, for any proper subgroup $H < G$ the union of its conjugates satisfies
+\[
+\Bigl|\bigcup_{g \in G} g H g^{-1}\Bigr| \;\le\; 1 + [G:H](|H| - 1) \;=\; |G| - ([G:H] - 1) \;<\; |G|,
+\]
+so $H$ misses at least one nontrivial conjugacy class of $G$. Taking all $|\mathrm{Cl}(G)| - 1$ nontrivial classes gives the elementary upper bound, while $r_{\mathrm{inv}}(G) \le \log_2|G|$ is~\cite[Thm.~1.1]{KLS11}.
+
+For~(2), let $1 = N_0 \trianglelefteq N_1 \trianglelefteq \dots \trianglelefteq N_\ell = G$ be a chief series of a finite solvable group $G$. Each chief factor $N_i/N_{i-1}$ is a minimal normal subgroup of $G/N_{i-1}$ and hence an irreducible $\mathbb{F}_{p_i}[G/N_i]$-module for some prime $p_i$. For each $i \in \{1, \dots, \ell\}$, choose any nontrivial $G$-conjugacy class $C_i \subset N_i \setminus N_{i-1}$. Suppose $H \le G$ meets every $C_i$. We show by downward induction on $i$ that $H N_i = G$. The base case $i = \ell$ holds since $N_\ell = G$. Given $H N_i = G$, pick $h_i \in H \cap C_i \subset N_i \setminus N_{i-1}$. The image $\overline{H \cap N_i}$ in $N_i / N_{i-1}$ is normalized by $H$, and therefore normalized by $H N_i = G$ because $N_i / N_{i-1}$ is abelian; it is nonzero since it contains $\bar{h}_i \neq 0$. By irreducibility of $N_i / N_{i-1}$, we have $\overline{H \cap N_i} = N_i / N_{i-1}$, whence $H N_{i-1} = H N_i = G$. At $i = 0$ we obtain $H = G$, proving $r_{\mathrm{inv}}(G) \le \ell_{\mathrm{chief}}(G) \le \Omega(|G|) \le \log_2|G|$.
+
+Part~(3) is Tracey~\cite[Prop.~4.10(i)]{Tra19} (noting $S_n$ is non-cyclic for $n \ge 3$, so $r_{\mathrm{inv}}(S_n) \ge 2$), with the elementary bound $r_{\mathrm{inv}}(S_n) \le 3$ proved in Appendix~\ref{app:rinv}. Part~(5) is~\cite[Thm.~1.3]{KLS11} and~\cite[Thm.~1.3]{GM12a}. Finally, part~(4) follows from Appendix~\ref{app:rinv} for the elementary bound $r_{\mathrm{inv}}(A_n) \le 3$ and $r_{\mathrm{inv}}(A_4) = 2$, and from part~(5) for $n \ge 5$.
+\end{proof}
+
+\section{Bad reduction, twisted Weil bounds, and ideal cosets}\label{sec:geom}
+
+We now assemble the geometric and geometry-of-numbers tools that turn invariable generating classes into explicit specialization congruences. Throughout this section and Sections~\ref{sec:hit}--\ref{sec:grunwald}, let $k$ be a number field of degree $d = [k:\mathbb{Q}]$, signature $(r_1, r_2)$ ($r_1 + 2r_2 = d$), absolute discriminant $D_k$, class number $h_k = |\mathrm{Cl}(\mathcal{O}_k)|$, and ring of integers $\mathcal{O}_k$. For any $\alpha \in k$, write $\|\alpha\|_\infty := \max_{\sigma : k \hookrightarrow \mathbb{C}} |\sigma(\alpha)|$. For a polynomial
+\[
+P(T, X) \;=\; \sum_{i=0}^n \sum_{j=0}^m a_{i,j} T^j X^i \;\in\; \mathcal{O}_k[T, X]
+\]
+of $X$-degree $n = \deg_X(P) \ge 2$ and $T$-degree $m = \deg_T(P) \ge 1$, define its archimedean height and logarithmic height by
+\[
+H(P) \;:=\; \max\Bigl(2,\; \max_{i,j} \|a_{i,j}\|_\infty\Bigr), \qquad h(P) \;:=\; \log H(P) \;\ge\; \log 2.
+\]
+Assume that $P(T, X)$ is irreducible over $k(T)$, and let $L/k(T)$ be its splitting field over $k(T)$. Set $G := \operatorname{Gal}(L / k(T)) \le S_n$ (the \emph{arithmetic Galois group}, satisfying $|G| \ge n \ge 2$ by irreducibility), $k_0 := L \cap \overline{k}$ (the \emph{constant field}, a finite Galois extension of $k$ of degree $e_0 := [k_0 : k] \mid |G|$), and $G^{\mathrm{geom}} := \operatorname{Gal}(L / k_0(T)) \trianglelefteq G$ (the \emph{geometric Galois group}). These fit into the canonical short exact sequence
+\begin{equation}\label{eq:arith-geom-ses}
+1 \longrightarrow G^{\mathrm{geom}} \longrightarrow G \xrightarrow{\;\rho\;} \operatorname{Gal}(k_0 / k) \longrightarrow 1.
+\end{equation}
+When $k_0 = k$ (equivalently $G^{\mathrm{geom}} = G$), the polynomial $P$ and its associated Galois cover $Y \to \mathbb{P}^1_k$ are called \emph{$k$-regular}; when $k_0 \supsetneq k$, the monodromy is \emph{non-regular}.
+
+The next lemma constructs an explicit integral bad-reduction element $\Delta_{\mathrm{bad}}(P) \in \mathcal{O}_k \setminus \{0\}$, controls the discriminant of the constant field $k_0/k$, establishes tame good reduction outside $|G|\cdot\Delta_{\mathrm{bad}}(P)$, and supplies an effective function-field Chebotarev threshold via Weil's bound on twisted curves.
+
+\begin{lemma}[Bad-reduction locus, constant-field discriminant, and twisted Weil bound]\label{lem:geom}
+Let $P(T, X) \in \mathcal{O}_k[T, X]$ be irreducible over $k(T)$ of degrees $n = \deg_X(P) \ge 2$ and $m = \deg_T(P) \ge 1$, with logarithmic height $h = h(P)$, arithmetic Galois group $G$, constant field $k_0$, and geometric Galois group $G^{\mathrm{geom}} \trianglelefteq G$. Write $c_n(T) \in \mathcal{O}_k[T]$ for the leading $X$-coefficient of $P$, and set
+\[
+D(T) \;:=\; c_n(T)\cdot\operatorname{Disc}_X(P(T, X)) \;\in\; \mathcal{O}_k[T] \setminus \{0\}, \qquad \delta \;:=\; \deg_T(D) \;\le\; (2n - 1)m.
+\]
+Define the integral squarefree discriminant-support polynomial $B_0(T) \in \mathcal{O}_k[T] \setminus \{0\}$ (whose zero set contains the finite branch locus of the splitting cover, and may also contain apparent zeros of $D$) of degree $b := \deg_T(B_0) \le (2n - 1)m$ and the nonzero bad-reduction element $\Delta_{\mathrm{bad}}(P) \in \mathcal{O}_k \setminus \{0\}$ as follows.
+\begin{itemize}
+\item If $\delta \ge 1$: let $s := \deg_T \gcd_{k[T]}(D, D') < \delta$, let $G_0(T) := \operatorname{SRes}_s(D, D')(T) \in \mathcal{O}_k[T] \setminus \{0\}$ be the $s$-th subresultant polynomial of $D$ and $D'$, and set
+\[
+B_0(T) \;:=\; \operatorname{lc}(G_0)\cdot\frac{D(T)}{G_0(T)} \;\in\; \mathcal{O}_k[T] \setminus \{0\} \quad \bigl(b = \delta - s \ge 1,\; \operatorname{lc}(B_0) = \operatorname{lc}(D)\bigr),
+\]
+\[
+\Delta_{\mathrm{bad}}(P) \;:=\; \operatorname{lc}(D)\cdot\operatorname{Disc}_T(B_0),
+\]
+with the standard convention $\operatorname{Disc}_T(B_0) := 1$ when $b = 1$.
+\item If $\delta = 0$ (so $D(T) = \operatorname{lc}(D) \in \mathcal{O}_k \setminus \{0\}$ is a nonzero constant): set $B_0(T) := 1$ ($b = 0$) and $\Delta_{\mathrm{bad}}(P) := D = \operatorname{lc}(D) \in \mathcal{O}_k \setminus \{0\}$.
+\end{itemize}
+Then the following hold.
+\begin{enumerate}
+\item \emph{(Height and norm bounds.)} Every coefficient $\alpha$ of $D(T)$ satisfies $\|\alpha\|_\infty \le (2n(m+1))^{2n} H(P)^{2n}$, every coefficient $\beta$ of $B_0(T)$ satisfies $\log \|\beta\|_\infty \ll nm\bigl(h + \log(2nm)\bigr)$, and
+\begin{equation}\label{eq:delta-bad-norm}
+\log |N_{k/\mathbb{Q}}(\Delta_{\mathrm{bad}}(P))| \;\le\; c_2\, d (nm)^2 \bigl(h + \log(2nm)\bigr)
+\end{equation}
+for an absolute effectively computable constant $c_2 > 0$.
+\item \emph{(Constant-field unramifiedness and discriminant.)} Every prime ideal $\mathfrak{p}$ of $\mathcal{O}_k$ ramifying in $k_0/k$ divides the content ideal $\mathfrak{c}(D)$ of $D(T)$ (in particular, $\mathfrak{p} \mid \operatorname{lc}(D) \mid \Delta_{\mathrm{bad}}(P)$). Consequently,
+\[
+\log |D_{k_0}| \;\le\; e_0 \Bigl(\log |D_k| + 2dn\bigl(h + \log(2n(m+1))\bigr) + d\log e_0\Bigr),
+\]
+and $\mathcal{M}(k_0/k) \le \log |D_k| + 2dn\bigl(h + \log(2n(m+1))\bigr) + d\log(2e_0)$. In particular, if $P$ is $k$-regular ($k_0 = k$, $e_0 = 1$), then $\mathcal{M}(k_0/k) = \log |D_k| + d\log 2$ is independent of $h$.
+\item \emph{(Good reduction and genus bound.)} When $\delta = 0$, the splitting cover is geometrically constant: $G^{\mathrm{geom}} = \{1\}$, $L = k_0(T)$, $\rho : G \xrightarrow{\sim} \operatorname{Gal}(k_0/k)$ is an isomorphism, and $g_Y = 0$. In all cases ($\delta \ge 0$), for every prime ideal $\mathfrak{p}$ of $\mathcal{O}_k$ with $\mathfrak{p} \nmid |G|\cdot\Delta_{\mathrm{bad}}(P)$, the normalization $\mathcal{Y} \to \mathbb{P}^1_{\mathcal{O}_{k_{\mathfrak{p}}}}$ in $L$ is a smooth proper curve over $\mathcal{O}_{k_{\mathfrak{p}}}$ whose restriction $\mathcal{Y}^\circ \to \mathcal{U} := \mathbb{P}^1_{\mathcal{O}_{k_{\mathfrak{p}}}} \setminus (\{B_0(T) = 0\} \cup \{\infty\})$ is finite \'etale Galois with group $G$. Every geometric connected component of $\mathcal{Y}_{\overline{\mathbb{F}}_{\mathfrak{p}}}$ is smooth projective with Galois group $G^{\mathrm{geom}}$ over $\overline{\mathbb{F}}_{\mathfrak{p}}(T)$ and genus
+\[
+g_Y \;\le\; |G^{\mathrm{geom}}|\cdot\frac{b + 1}{2} \;\le\; |G^{\mathrm{geom}}|\, nm \qquad (\text{with } g_Y = 0 \text{ when } \delta = 0).
+\]
+\item \emph{(Effective non-regular function-field Chebotarev.)} Define the Weil threshold
+\begin{equation}\label{eq:b-weil}
+B_{\mathrm{Weil}}(G, n, m) \;:=\; \Bigl(|G^{\mathrm{geom}}| nm + \sqrt{|G^{\mathrm{geom}}|^2 n^2 m^2 + |G^{\mathrm{geom}}|(4nm + 2)}\Bigr)^2,
+\end{equation}
+which satisfies $B_{\mathrm{Weil}}(G, n, m) \ge \max(32,\, 4 n^2 m^2) > \delta + 1$.
+For every prime ideal $\mathfrak{p} \nmid |G|\cdot\Delta_{\mathrm{bad}}(P)$ with $N\mathfrak{p} > B_{\mathrm{Weil}}(G, n, m)$ and every conjugacy class $C \subset G$ satisfying $\operatorname{Frob}_{\mathfrak{p}}(k_0/k) = \rho(C)$, there exists $a \in \mathbb{F}_{\mathfrak{p}}^\times$ such that $D(a) \not\equiv 0 \pmod{\mathfrak{p}}$, $B_0(a) \not\equiv 0 \pmod{\mathfrak{p}}$, and the specialized polynomial $P(a, X) \bmod \mathfrak{p}$ is separable of degree $n$ with Frobenius conjugacy class $C$ in $G$. (When $\delta = 0$, this holds for every $a \in \mathbb{F}_{\mathfrak{p}}^\times$.)
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\emph{Part~(1).} Write $D(T) = c_n(T)\operatorname{Disc}_X(P(T, X)) = (-1)^{n(n-1)/2}\operatorname{Res}_X(P, \partial_X P)$ as the $(2n - 1) \times (2n - 1)$ Sylvester determinant whose first $n - 1$ rows contain the $n + 1$ $X$-coefficients of $P(T, X)$ (each of $T$-degree at most $m$) and whose last $n$ rows contain the $n$ $X$-coefficients of $\partial_X P(T, X)$ (each of $T$-degree at most $m$). Fix any complex embedding $\sigma : k \hookrightarrow \mathbb{C}$ and any $z \in \mathbb{C}$ with $|z| = 1$. Every entry in the first $n - 1$ rows of the Sylvester matrix at $T = z$ has modulus at most $(m + 1) H(P)$, so each of those rows has Euclidean norm at most $(n + 1)^{1/2} (m + 1) H(P)$; similarly, every entry in the last $n$ rows has modulus at most $n(m + 1) H(P)$, so each of those rows has Euclidean norm at most $n^{3/2} (m + 1) H(P)$. By Hadamard's inequality, for all $|z| = 1$,
+\[
+|\sigma(D)(z)| \;\le\; (n + 1)^{(n-1)/2}\, n^{3n/2}\, \bigl((m + 1) H(P)\bigr)^{2n - 1} \;\le\; \bigl(2n(m + 1)\bigr)^{2n} H(P)^{2n},
+\]
+since $(n+1)^{(n-1)/2} n^{3n/2} \le (2n)^{2n}$ and $(m+1)H(P) \ge 1$. By Cauchy's integral formula on $|z| = 1$, every coefficient $\alpha$ of $D(T)$ satisfies $|\sigma(\alpha)| \le \max_{|z|=1} |\sigma(D)(z)| \le (2n(m+1))^{2n} H(P)^{2n}$.
+
+If $\delta = 0$, then $B_0 = 1$ ($\log\|\beta\|_\infty = 0$) and $\Delta_{\mathrm{bad}}(P) = D$, so $\log|N_{k/\mathbb{Q}}(\Delta_{\mathrm{bad}}(P))| \le 2dn\bigl(h + \log(2n(m+1))\bigr)$, which satisfies~\eqref{eq:delta-bad-norm}. Assume now that $\delta \ge 1$. Because $\operatorname{char}(k) = 0$, $D' \neq 0$ has degree $\delta - 1 < \delta$, so $s = \deg_T\gcd_{k[T]}(D, D') < \delta$. Writing $D = G_0 Q$ with $G_0 = \operatorname{SRes}_s(D, D') \in \mathcal{O}_k[T]$ and $Q \in k[T]$, Gauss's content lemma in the Dedekind domain $\mathcal{O}_k$ (multiplicativity of fractional content ideals, verified locally at each prime $\mathfrak{p}$) yields $\mathfrak{c}(G_0)\mathfrak{c}(Q) = \mathfrak{c}(D) \subseteq \mathcal{O}_k$. Since $\operatorname{lc}(G_0)\mathcal{O}_k \subseteq \mathfrak{c}(G_0)$, we obtain $\mathfrak{c}(B_0) = \operatorname{lc}(G_0)\mathfrak{c}(Q) \subseteq \mathfrak{c}(G_0)\mathfrak{c}(Q) = \mathfrak{c}(D) \subseteq \mathcal{O}_k$; hence $B_0(T) = \operatorname{lc}(G_0) Q(T) \in \mathcal{O}_k[T]$ (with no class-group denominator) and $\operatorname{lc}(B_0) = \operatorname{lc}(D)$.
+
+For every complex embedding $\sigma : k \hookrightarrow \mathbb{C}$, multiplicativity of the Mahler measure $M(\cdot)$, together with $M(\sigma(G_0)) \ge |\sigma(\operatorname{lc}(G_0))|$ and Landau's inequality, gives
+\[
+M(\sigma(B_0)) \;=\; \frac{|\sigma(\operatorname{lc}(G_0))|}{M(\sigma(G_0))} M(\sigma(D)) \;\le\; M(\sigma(D)) \;\le\; (\delta + 1)^{1/2} \|\sigma(D)\|_\infty.
+\]
+Since every coefficient $\beta$ of $B_0$ satisfies $|\sigma(\beta)| \le 2^b M(\sigma(B_0))$, we get
+\[
+\log\|\beta\|_\infty \;\ll\; b + \log(\delta + 1) + n\bigl(h + \log(2nm)\bigr) \;\ll\; nm\bigl(h + \log(2nm)\bigr).
+\]
+Finally, if $b = 1$ then $\operatorname{Disc}_T(B_0) = 1$ and $\Delta_{\mathrm{bad}}(P) = \operatorname{lc}(D)$; if $b \ge 2$ then $\Delta_{\mathrm{bad}}(P) = \operatorname{lc}(B_0)\operatorname{Disc}_T(B_0) = (-1)^{b(b-1)/2}\operatorname{Res}_T(B_0, B_0')$ is a $(2b - 1) \times (2b - 1)$ Sylvester determinant in the coefficients of $B_0$ (with $b \le (2n-1)m$). Applying Hadamard's inequality to this determinant yields $\log\|\Delta_{\mathrm{bad}}(P)\|_\infty \le c_2 (nm)^2 \bigl(h + \log(2nm)\bigr)$ in both cases, and summing over all $d$ embeddings of $k$ gives~\eqref{eq:delta-bad-norm}.
+
+\emph{Part~(2).} Suppose $\mathfrak{p} \nmid \mathfrak{c}(D)$, so $D(T) \bmod \mathfrak{p} \not\equiv 0$ in $\mathbb{F}_{\mathfrak{p}}[T]$. Choose a finite unramified extension $K_{\mathfrak{P}}/k_{\mathfrak{p}}$ large enough that its residue field contains an element $\bar{t}_0$ with $D(\bar{t}_0) \neq 0$, and lift $\bar{t}_0$ to $t_0 \in \mathcal{O}_{K_{\mathfrak{P}}}$. Set $A := \mathcal{O}_{K_{\mathfrak{P}}}[T, D(T)^{-1}]$, which is a regular integral domain (equal to $\mathcal{O}_{K_{\mathfrak{P}}}[T]$ when $\delta = 0$). Because $c_n(T)$ and $\operatorname{Disc}_X(P(T, X))$ are units in $A$, the algebra $A_1 := A[X]/(P(T, X))$ is finite \'etale over $A$. Hence its $n$-fold tensor power $A_1^{\otimes_A n}$ is finite \'etale over $A$ and therefore regular, decomposing as a finite product of normal integral domains finite \'etale over $A$. The component corresponding to the subalgebra of $L \cdot K_{\mathfrak{P}}(T)$ generated by the $n$ roots of $P(T, X)$ is already normal with fraction field $L \cdot K_{\mathfrak{P}}(T)$, so it equals the integral closure $B$ of $A$ in $L \cdot K_{\mathfrak{P}}(T)$, proving that $B$ is finite \'etale over $A$.
+
+Since $\mathcal{O}_{k_0}$ is integral over $\mathcal{O}_k \subset A$, we have $\mathcal{O}_{k_0} \subset B$. Pick a prime $\mathfrak{Q}$ of $B$ lying above the maximal ideal $(T - t_0, \mathfrak{P}) \subset A$. Then $B_{\mathfrak{Q}} / (T - t_0) B_{\mathfrak{Q}}$ is a finite \'etale $\mathcal{O}_{K_{\mathfrak{P}}}$-domain of characteristic $0$, hence an unramified discrete valuation ring over $\mathcal{O}_{K_{\mathfrak{P}}}$ into which $\mathcal{O}_{k_0}$ injects (the kernel is a prime ideal of $\mathcal{O}_{k_0}$ containing no nonzero rational integer, hence $(0)$). Thus $k_0/k$ is unramified at $\mathfrak{p}$. Because $\mathfrak{c}(D)$ divides the principal ideal $(\operatorname{lc}(D))$, part~(1) yields
+\[
+\log N(\mathfrak{c}(D)) \;\le\; \log |N_{k/\mathbb{Q}}(\operatorname{lc}(D))| \;\le\; 2dn\bigl(h + \log(2n(m + 1))\bigr),
+\]
+and Serre's discriminant bound~\cite[Prop.~5]{Ser81} gives the stated bounds on $\log|D_{k_0}|$ and $\mathcal{M}(k_0/k)$. When $k_0 = k$, $\mathrm{Ram}(k_0/k) = \emptyset$ and $e_0 = 1$, giving $\mathcal{M}(k_0/k) = \log|D_k| + d\log 2$.
+
+\emph{Part~(3).} Suppose first that $\delta = 0$. Over $\overline{k}$, both $c_n(T)$ and $\operatorname{Disc}_X(P(T, X))$ are nonzero constants, so every connected component $Y_0 \to \mathbb{P}^1_{\overline{k}}$ of the splitting cover is finite \'etale over $\mathbb{A}^1_{\overline{k}}$ and can branch only over $\infty$. Letting $\nu := \deg(Y_0/\mathbb{P}^1_{\overline{k}}) \ge 1$, the ramification at $\infty$ satisfies $\sum_{y \mid \infty}(e_y - 1) \le \nu - 1$ (as $\sum_{y \mid \infty} e_y = \nu$ and $\operatorname{char}(\overline{k}) = 0$), so Riemann--Hurwitz gives $2g(Y_0) - 2 \le -2\nu + (\nu - 1) = -\nu - 1$, forcing $\nu = 1$ and $g(Y_0) = 0$. Hence $G^{\mathrm{geom}} = \{1\}$, $L = k_0(T)$, $\rho : G \xrightarrow{\sim} \operatorname{Gal}(k_0/k)$, and for every $\mathfrak{p} \nmid |G|\cdot D$, the normalization $\mathcal{Y} \cong \operatorname{Spec}(\mathcal{O}_{k_0} \otimes_{\mathcal{O}_k} \mathcal{O}_{k_{\mathfrak{p}}}) \times_{\mathcal{O}_{k_{\mathfrak{p}}}} \mathbb{P}^1_{\mathcal{O}_{k_{\mathfrak{p}}}}$ is smooth proper with $\mathcal{Y}^\circ \to \mathcal{U} = \mathbb{A}^1_{\mathcal{O}_{k_{\mathfrak{p}}}}$ finite \'etale Galois of group $G$ and every geometric component isomorphic to $\mathbb{P}^1_{\overline{\mathbb{F}}_{\mathfrak{p}}}$ ($g_Y = 0$).
+
+Now suppose $\delta \ge 1$ and $\mathfrak{p} \nmid |G|\cdot\Delta_{\mathrm{bad}}(P)$. Because $\mathfrak{p} \nmid \operatorname{lc}(B_0)\cdot\operatorname{Disc}_T(B_0)$, the divisor $\mathcal{B} := \{B_0(T) = 0\} \cup \{\infty\} \subset \mathbb{P}^1_{\mathcal{O}_{k_{\mathfrak{p}}}}$ is finite \'etale over $\mathcal{O}_{k_{\mathfrak{p}}}$. Because $\mathfrak{p} \nmid \operatorname{lc}(D)$, $P(T, X) \bmod \mathfrak{p}$ is separable of degree $n$ over $\mathbb{F}_{\mathfrak{p}}(T)$, so the vertical prime $(\mathfrak{p})$ of $\mathcal{U}$ is unramified in $L$. Since every horizontal prime of $\mathcal{U}$ is also unramified in $L$ (as $B_0$ is the radical of $D$ over $k$), Zariski--Nagata purity of the branch locus on the regular scheme $\mathcal{U}$ implies that $\mathcal{Y}^\circ \to \mathcal{U}$ is finite \'etale Galois with group $G$. Since $\operatorname{char}(\mathbb{F}_{\mathfrak{p}}) \nmid |G|$, Abhyankar's lemma and Grothendieck's specialization theorem for tame covers~\cite[Expos\'e~XIII, Cor.~2.12]{Gro71} (cf.~Beckmann~\cite[Prop.~4.2]{Bec91}) imply that $\mathcal{Y} \to \operatorname{Spec}(\mathcal{O}_{k_{\mathfrak{p}}})$ is smooth and proper, with geometric special fiber having the same number $e_0 = [k_0 : k]$ of connected components (each with geometric Galois group $G^{\mathrm{geom}}$) and the same genus $g_Y$. By Riemann--Hurwitz over $\overline{k}$ (with at most $b + 1$ branch points), $2g_Y - 2 \le |G^{\mathrm{geom}}|(b + 1 - 2) = |G^{\mathrm{geom}}|(b - 1)$, so $g_Y \le |G^{\mathrm{geom}}|\frac{b+1}{2} \le |G^{\mathrm{geom}}|nm$.
+
+\emph{Part~(4).} Since $|G^{\mathrm{geom}}| \ge 1$, $n \ge 2$, and $m \ge 1$, we have $B_{\mathrm{Weil}}(G, n, m) \ge (2 + \sqrt{14})^2 > 32$ and $B_{\mathrm{Weil}}(G, n, m) > (2nm)^2 = 4n^2 m^2 \ge 8nm > (2n-1)m + 1 \ge \delta + 1$. Let $q := N\mathfrak{p} > B_{\mathrm{Weil}}(G, n, m)$. When $\delta = 0$, $L = k_0(T)$ and $\mathcal{Y} = \operatorname{Spec}(\mathcal{O}_{k_0} \otimes_{\mathcal{O}_k} \mathcal{O}_{k_{\mathfrak{p}}}) \times_{\mathcal{O}_{k_{\mathfrak{p}}}} \mathbb{P}^1_{\mathcal{O}_{k_{\mathfrak{p}}}}$; since $q > 1$, $\mathbb{F}_q^\times$ is nonempty, and for every $a \in \mathbb{F}_q^\times$ we have $D(a) = D \not\equiv 0 \pmod{\mathfrak{p}}$, $B_0(a) = 1 \not\equiv 0 \pmod{\mathfrak{p}}$, and $P(a, X) \bmod \mathfrak{p}$ separable of degree $n$ with splitting field $\mathbb{F}_{\mathfrak{P}}/\mathbb{F}_q$ ($\mathfrak{P} \mid \mathfrak{p}$ in $k_0$) whose Frobenius class in $G \cong \operatorname{Gal}(k_0/k)$ is $\rho^{-1}(\operatorname{Frob}_{\mathfrak{p}}(k_0/k)) = C$.
+
+For arbitrary $\delta \ge 0$, fix a prime ideal $\mathfrak{P} \mid \mathfrak{p}$ of $\mathcal{O}_{k_0}$ and set $f_{\mathfrak{P}} := \operatorname{Frob}_{\mathfrak{P}}(k_0/k) \in \operatorname{Gal}(k_0/k)$. Since $f_{\mathfrak{P}}$ lies in the conjugacy class $\operatorname{Frob}_{\mathfrak{p}}(k_0/k) = \rho(C)$, choose $g \in C$ such that $\rho(g) = f_{\mathfrak{P}}$ as elements of $\operatorname{Gal}(k_0/k)$. Let $G$ act on the left on $\mathcal{Y}^\circ_{\overline{\mathbb{F}}_q}$ via $(h \cdot y)(x) := y(h^{-1}(x))$ on $\overline{\mathbb{F}}_q$-points $y : \mathcal{O}(\mathcal{Y}^\circ_{\mathbb{F}_q}) \to \overline{\mathbb{F}}_q$, and let $\operatorname{Frob}_q \in \operatorname{Gal}(\overline{\mathbb{F}}_q / \mathbb{F}_q)$ act via $(\operatorname{Frob}_q \cdot y)(x) := y(x)^q$. Fix an embedding $\iota_0 : \mathcal{O}_{k_0}/\mathfrak{P} \hookrightarrow \overline{\mathbb{F}}_q$, cutting out a distinguished geometric connected component $Y_{\iota_0} \in \pi_0(\mathcal{Y}_{\overline{\mathbb{F}}_q})$. Because $f_{\mathfrak{P}}(x) \equiv x^q \pmod{\mathfrak{P}}$ for all $x \in \mathcal{O}_{k_0}$, we have $(\operatorname{Frob}_q \cdot \iota_0)(x) = \iota_0(x)^q = \iota_0(f_{\mathfrak{P}}(x)) = (f_{\mathfrak{P}}^{-1} \cdot \iota_0)(x)$, so $\operatorname{Frob}_q(Y_{\iota_0}) = \rho(g)^{-1} \cdot Y_{\iota_0}$.
+
+Twist the finite \'etale $G$-torsor $\mathcal{Y}^\circ_{\mathbb{F}_q} \to \mathcal{U}_{\mathbb{F}_q}$ by replacing the descent Frobenius action on $\mathcal{Y}_{\overline{\mathbb{F}}_q}$ with $\operatorname{Frob}_q^{(g)} := g \circ \operatorname{Frob}_q$ (a valid Galois descent datum since the $G$-action on $\mathcal{Y}_{\mathbb{F}_q}$ commutes with $\operatorname{Frob}_q$), and let $\mathcal{Y}^{(g)}_{\mathbb{F}_q}$ be its smooth projective compactification. On the distinguished component $Y_{\iota_0}$,
+\[
+\operatorname{Frob}_q^{(g)}(Y_{\iota_0}) \;=\; \rho(g)\cdot\bigl(\rho(g)^{-1}\cdot Y_{\iota_0}\bigr) \;=\; Y_{\iota_0},
+\]
+whereas on a general component $\tau \cdot Y_{\iota_0}$ ($\tau \in \operatorname{Gal}(k_0/k)$) one has $\operatorname{Frob}_q^{(g)}(\tau \cdot Y_{\iota_0}) = (f_{\mathfrak{P}} \tau f_{\mathfrak{P}}^{-1})\cdot Y_{\iota_0}$, so the components descending to $\mathbb{F}_q$ are indexed by the centralizer $C_{\operatorname{Gal}(k_0/k)}(f_{\mathfrak{P}}) \ni 1$. Consequently, $Y_{\iota_0}$ descends to a geometrically irreducible smooth projective curve $\mathcal{Y}^{(g)}_1 / \mathbb{F}_q$ of genus $g_Y$. By Weil's theorem for curves over $\mathbb{F}_q$~\cite{Wei48},
+\[
+\#\mathcal{Y}^{(g)}_1(\mathbb{F}_q) \;\ge\; q + 1 - 2 g_Y q^{1/2}.
+\]
+The points of $\mathcal{Y}^{(g)}_1(\mathbb{F}_q)$ lying over $\{T = 0\} \cup \{D(T) = 0\} \cup \{B_0(T) = 0\} \cup \{\infty\}$ number at most $|G^{\mathrm{geom}}|(1 + \delta + b + 1) \le |G^{\mathrm{geom}}|(4nm + 2)$. For $q > B_{\mathrm{Weil}}(G, n, m)$, we have $q + 1 - 2 g_Y q^{1/2} - |G^{\mathrm{geom}}|(4nm + 2) > 0$, so there exists $y \in \mathcal{Y}^{(g)}_1(\mathbb{F}_q)$ mapping to $a \in \mathbb{F}_q^\times$ with $D(a) \not\equiv 0 \pmod{\mathfrak{p}}$ and $B_0(a) \not\equiv 0 \pmod{\mathfrak{p}}$. By definition of the twist, $\operatorname{Frob}_q^{(g)}(y) = y$, i.e., $\operatorname{Frob}_q \cdot y = g^{-1} \cdot y$, which reads $y(x)^q = y(g(x))$ for all $x \in \mathcal{O}(\mathcal{Y}^\circ_{\mathbb{F}_q})$. Thus the Frobenius automorphism at $y$ of the separable degree-$n$ polynomial $P(a, X) \bmod \mathfrak{p}$ is $g$, whose conjugacy class in $G$ is $C$.
+\end{proof}
+
+Finally, to lift a Chinese remainder congruence class modulo a nonzero ideal $\mathfrak{m} \subset \mathcal{O}_k$ to a small integral specialization $t_0 \in \mathcal{O}_k$, we use a standard covering bound from Minkowski's second theorem.
+
+\begin{lemma}[Minkowski covering bound in ideal cosets]\label{lem:minkowski}
+Let $\mathfrak{m} \subset \mathcal{O}_k$ be any nonzero integral ideal of norm $N\mathfrak{m}$. Every residue class $t^* + \mathfrak{m} \in \mathcal{O}_k / \mathfrak{m}$ contains an element $t_0 \in \mathcal{O}_k$ satisfying
+\[
+\|t_0\|_\infty \;=\; \max_{\sigma : k \hookrightarrow \mathbb{C}} |\sigma(t_0)| \;\le\; \frac{d}{2}\left(\frac{2}{\pi}\right)^{r_2} |D_k|^{1/2} (N\mathfrak{m})^{1/d}.
+\]
+\end{lemma}
+
+\begin{proof}
+Embed $\mathfrak{m}$ as a lattice $\Lambda = \iota(\mathfrak{m}) \subset \mathbb{R}^{r_1} \times \mathbb{C}^{r_2} \cong \mathbb{R}^d$ of covolume $2^{-r_2} |D_k|^{1/2} N\mathfrak{m}$, and let $B_\infty := [-1, 1]^{r_1} \times \{|z| \le 1\}^{r_2}$ be the unit supremum ball, which has volume $2^{r_1} \pi^{r_2}$. Let $\lambda_1 \le \dots \le \lambda_d$ be the successive minima of $\Lambda$ with respect to $B_\infty$. Every nonzero $x \in \mathfrak{m}$ satisfies $N\mathfrak{m} \le |N_{k/\mathbb{Q}}(x)| = \prod_\sigma |\sigma(x)| \le \|x\|_\infty^d$, so $\lambda_1 \ge (N\mathfrak{m})^{1/d}$. By Minkowski's second theorem,
+\[
+\lambda_1^{d-1} \lambda_d \;\le\; \lambda_1 \cdots \lambda_d \;\le\; \frac{2^d \cdot 2^{-r_2}}{2^{r_1} \pi^{r_2}} |D_k|^{1/2} N\mathfrak{m} \;=\; \left(\frac{2}{\pi}\right)^{r_2} |D_k|^{1/2} N\mathfrak{m},
+\]
+whence $\lambda_d \le (2/\pi)^{r_2} |D_k|^{1/2} (N\mathfrak{m})^{1/d}$. Pick $\mathbb{R}$-linearly independent $v_1, \dots, v_d \in \mathfrak{m}$ (spanning a full-rank sublattice $\Lambda' = \mathbb{Z}\iota(v_1) \oplus \dots \oplus \mathbb{Z}\iota(v_d) \subseteq \Lambda$) with $\|v_j\|_\infty = \lambda_j \le \lambda_d$, write $\iota(t^*) = \sum_{j=1}^d \alpha_j \iota(v_j)$ ($\alpha_j \in \mathbb{R}$), choose integers $n_j$ with $|\alpha_j - n_j| \le \tfrac12$, and set $t_0 := t^* - \sum_{j=1}^d n_j v_j \in t^* + \mathfrak{m}$. The triangle inequality yields $\|t_0\|_\infty \le \tfrac12 \sum_{j=1}^d \lambda_j \le \frac{d}{2} \lambda_d$.
+\end{proof}
+
+\section{Integral and prime-element Hilbert irreducibility}\label{sec:hit}
+
+We now assemble the analytic, group-theoretic, and geometric tools of Sections~\ref{sec:input}--\ref{sec:geom} to prove our effective integral and prime-element Hilbert irreducibility theorems (Theorems~\ref{thm:B} and~\ref{thm:A}). Retaining the notation of Section~\ref{sec:geom}---in particular the short exact sequence~\eqref{eq:arith-geom-ses}, the bad-reduction element $\Delta_{\mathrm{bad}}(P)$, and the Weil threshold $B_{\mathrm{Weil}}(G,n,m)$ of Lemma~\ref{lem:geom}---Figure~\ref{fig:hit-pipeline} illustrates the two-stage specialization pipeline: choosing $r = r_{\mathrm{inv}}(G)$ good primes above $B_{\mathrm{Weil}}$ via Lemma~\ref{lem:cheb}, extracting Frobenius-prescribing residues via Lemma~\ref{lem:geom}(4), gluing them by the Chinese Remainder Theorem, and lifting either to a small integer $t_0 \in \mathcal{O}_k$ via Minkowski's covering bound (Lemma~\ref{lem:minkowski}) or to a prime element $\pi \in \mathcal{O}_k$ via the ray-class Chebotarev bound (Remark~\ref{rem:ray-class}).
+
+\begin{figure}[tbp]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+  >=Stealth,
+  font=\footnotesize,
+  box/.style={draw=black!75, rounded corners=3.5pt, line width=0.8pt, inner sep=6.5pt, align=center},
+  tag/.style={font=\scriptsize\bfseries, inner sep=2.5pt, fill=white, rounded corners=2pt}
+]
+  \definecolor{tealFill}{RGB}{226,243,241}
+  \definecolor{tealEdge}{RGB}{0,100,88}
+  \definecolor{blueFill}{RGB}{234,241,252}
+  \definecolor{blueEdge}{RGB}{26,75,140}
+  \definecolor{warmFill}{RGB}{254,244,228}
+  \definecolor{warmEdge}{RGB}{165,86,0}
+  \definecolor{grayFill}{RGB}{243,245,248}
+  \definecolor{grayEdge}{RGB}{68,78,92}
+
+  \node[box, fill=grayFill, draw=grayEdge, minimum width=3.85cm, minimum height=2.55cm] (s1) at (0, 0) {
+    \textbf{1. Cover \& Group}\\[4pt]
+    $P(T,X) \in \mathcal{O}_k[T,X]$\\
+    group $G$,\, constant field $k_0$\\[4pt]
+    {\scriptsize $r = r_{\mathrm{inv}}(G)$ classes}\\
+    {\scriptsize $C_1, \dots, C_r \subset G$}
+  };
+
+  \node[box, fill=blueFill, draw=blueEdge, minimum width=4.05cm, minimum height=2.55cm] (s2) at (4.75, 0) {
+    \textbf{2. Good Primes}\\[4pt]
+    $\mathfrak{p}_1, \dots, \mathfrak{p}_r \nmid |G|\Delta_{\mathrm{bad}}(P)$\\
+    $B_{\mathrm{Weil}} < N\mathfrak{p}_i \le X^*$\\[4pt]
+    {\scriptsize $\operatorname{Frob}_{\mathfrak{p}_i}(k_0/k) = \rho(C_i)$}\\
+    {\scriptsize (Lemma~\ref{lem:cheb}; uncond.\ if $k_0=\mathbb{Q}$)}
+  };
+
+  \node[box, fill=blueFill, draw=blueEdge, minimum width=4.05cm, minimum height=2.55cm] (s3) at (9.65, 0) {
+    \textbf{3. Twisted Fibers}\\[4pt]
+    $\mathcal{Y}_1^{(g_i)}(\mathbb{F}_{\mathfrak{p}_i}) \neq \emptyset$\\
+    by Weil bound ($q > B_{\mathrm{Weil}}$)\\[4pt]
+    {\scriptsize residues $a_i \in \mathbb{F}_{\mathfrak{p}_i}^\times$}\\
+    {\scriptsize $\operatorname{Frob}_{\mathfrak{p}_i}(P(a_i,X)) = C_i$}
+  };
+
+  \node[box, fill=grayFill, draw=grayEdge, minimum width=3.95cm, minimum height=2.55cm] (s4) at (14.45, 0) {
+    \textbf{4. CRT Gluing}\\[4pt]
+    $\mathfrak{m}_{\mathrm{gen}} := \mathfrak{p}_1\cdots\mathfrak{p}_r$\\
+    $t^* \equiv a_i \pmod{\mathfrak{p}_i}$\\[4pt]
+    {\scriptsize ($+ \; t^* \equiv b_v \pmod{v^{e_v}}$}\\
+    {\scriptsize for $v \in S$ in Thm.~\ref{thm:hit-prime})}
+  };
+
+  \draw[->, line width=0.95pt, draw=grayEdge] (s1) -- (s2);
+  \draw[->, line width=0.95pt, draw=blueEdge] (s2) -- (s3);
+  \draw[->, line width=0.95pt, draw=blueEdge] (s3) -- (s4);
+
+  \node[box, fill=warmFill, draw=warmEdge, dashed, line width=1.0pt, minimum width=8.2cm, minimum height=2.75cm] (outB) at (1.85, -4.95) {
+    \textbf{5a. Integral Specialization (Theorem~\ref{thm:hit-int})}\\[5pt]
+    Minkowski covering in $t^* + \mathfrak{m}_{\mathrm{gen}}$ (Lemma~\ref{lem:minkowski}):\\[2pt]
+    $t_0 \in \mathcal{O}_k$, \quad $\|t_0\|_\infty \le \tfrac{d}{2}|D_k|^{1/2}(X^*)^{r/d}$\\[5pt]
+    {\scriptsize Over $\mathbb{Q}$ (simple / reg.\ $S_{n \neq 6}$): $|t_0| \ll (\log H)^2$ \ (no ERH)}
+  };
+
+  \node[box, fill=tealFill, draw=tealEdge, line width=1.1pt, minimum width=9.0cm, minimum height=2.75cm] (outA) at (12.35, -4.95) {
+    \textbf{5b. Prime-Element Specialization (Theorem~\ref{thm:hit-prime})}\\[5pt]
+    Ray-class Chebotarev in $\Gamma_{\mathfrak{m}}$ ($\mathfrak{m} = \mathfrak{m}_S \mathfrak{m}_{\mathrm{gen}}$, Remark~\ref{rem:ray-class}):\\[2pt]
+    $\mathfrak{q} = (\pi) \in [(t^*)]$, \quad $N\mathfrak{q} \ll h_k^2 (N\mathfrak{m}_S)^2 (X_S^*)^{2r} \bigl(\log(|D_k|N\mathfrak{m}) + d\bigr)^2$\\[5pt]
+    {\scriptsize Over $\mathbb{Q}$ (simple / reg.\ $S_{n \neq 6}$): $p \ll (\log H)^4(\log\log H)^2$ \ (ERH)}
+  };
+
+  \coordinate (split) at (14.45, -2.35);
+  \draw[line width=0.95pt, draw=grayEdge] (s4.south) -- (split);
+  \draw[->, line width=0.95pt, draw=warmEdge, dashed]
+    (split) -- (1.85, -2.35) -- (outB.north);
+  \draw[->, line width=1.05pt, draw=tealEdge]
+    (split) -- (12.35, -2.35) -- (outA.north);
+
+  \node[tag, text=warmEdge] at (6.65, -2.02) {Minkowski lattice box (no ray class)};
+  \node[tag, text=tealEdge, anchor=west] at (12.55, -2.92) {abelian $H_{\mathfrak{m}}/k$ ($\pi = \alpha t^*$)};
+
+  \node[font=\scriptsize, text=grayEdge, align=center] at (7.25, -6.95) {
+    In both branches, $D(t) \equiv D(a_1) \not\equiv 0 \pmod{\mathfrak{p}_1}$ ensures separability, and $\operatorname{Frob}_{\mathfrak{p}_i} \in H \cap C_i$ ($1 \le i \le r$) forces $H = G$.
+  };
+\end{tikzpicture}}
+\caption{The two-stage specialization pipeline of Section~\ref{sec:hit}. Top: $r = r_{\mathrm{inv}}(G)$ good primes above $B_{\mathrm{Weil}}$ yield twisted-curve residues $a_i \in \mathbb{F}_{\mathfrak{p}_i}^\times$ realizing an invariable generating tuple $(C_1, \dots, C_r)$ of $G$, glued by the Chinese Remainder Theorem into $t^* \bmod \mathfrak{m}_{\mathrm{gen}}$. Bottom left (dashed): Minkowski covering produces a small integer $t_0 \in \mathcal{O}_k$ (Theorem~\ref{thm:hit-int}). Bottom right (solid): abelian ray-class Chebotarev in $H_{\mathfrak{m}}/k$ (narrow $H_{\mathfrak{m}\infty}/\mathbb{Q}$ over $\mathbb{Q}$) lifts $t^*$ to a prime element $\pi \in \mathcal{O}_k$ meeting arbitrary invertible congruences on $S$ (Theorem~\ref{thm:hit-prime}). For geometrically constant covers ($G^{\mathrm{geom}} = \{1\}$), stages 2--3 reduce to a single avoidance choice with \mbox{$D(t) \neq 0$}.}
+\label{fig:hit-pipeline}
+\end{figure}
+
+\subsection{Effective integral specializations}
+
+We first prove the full quantitative version of Theorem~\ref{thm:B}, tracking the base discriminant $|D_k|$, non-regular arithmetic monodromy, and polynomial dependence on $(|G|, n, m)$.
+
+\begin{theorem}[Effective integral Hilbert irreducibility]\label{thm:hit-int}
+Let $k$ be a number field of degree $d$ and discriminant $D_k$, and let $P(T, X) \in \mathcal{O}_k[T, X]$ be irreducible over $k(T)$ of degrees $n = \deg_X(P) \ge 2$ and $m = \deg_T(P) \ge 1$, logarithmic height $h = h(P)$, arithmetic Galois group $G \le S_n$, and invariable generation number $r = r_{\mathrm{inv}}(G) \ge 1$. Then there exists an integral specialization $t_0 \in \mathcal{O}_k$ such that $P(t_0, X)$ is separable of degree $n$ with $\operatorname{Gal}(P(t_0, X)/k) \cong G$, satisfying the following explicit bounds, where $C_1^{\mathrm{reg}}(G,n,m,d)$ and $C_1(G,n,m,d)$ are effectively computable and polynomial in $(|G|, n, m)$ when $d$ and $r_{\mathrm{inv}}(G)$ are fixed (with degree controlled explicitly by $r_{\mathrm{inv}}(G)$):
+\begin{enumerate}
+\item \emph{($k$-regular covers and arbitrary covers with non-abelian finite simple $G$.)} If $P$ is $k$-regular ($k_0 = k$), then
+\[
+\|t_0\|_\infty \;\le\; C_1^{\mathrm{reg}}(G, n, m, d)\, |D_k|^{1/2} \cdot \bigl(h + (\log |D_k| + 2)^2\bigr)^{r_{\mathrm{inv}}(G)/d},
+\]
+and hence $|N_{k/\mathbb{Q}}(t_0)| \le C_1^{\mathrm{reg}}(G, n, m, d)^d\, |D_k|^{d/2} \cdot \bigl(h + (\log |D_k| + 2)^2\bigr)^{r_{\mathrm{inv}}(G)}$. Moreover, if $G$ is any non-abelian finite simple group (whether or not $P$ is $k$-regular), then $r_{\mathrm{inv}}(G) = 2$ and the same bound holds with exponent $2/d$ (respectively $2$ for the norm).
+\item \emph{(Arbitrary non-regular arithmetic monodromy $k_0 \supseteq k$.)} Without any regularity hypothesis on $P$,
+\[
+\|t_0\|_\infty \;\le\; C_1(G, n, m, d)\, |D_k|^{1/2} \cdot \bigl(h + \log |D_k| + 2\bigr)^{2 r_{\mathrm{inv}}(G)/d},
+\]
+and hence $|N_{k/\mathbb{Q}}(t_0)| \le C_1(G, n, m, d)^d\, |D_k|^{d/2} \cdot \bigl(h + \log |D_k| + 2\bigr)^{2 r_{\mathrm{inv}}(G)}$.
+\end{enumerate}
+In particular, over $k = \mathbb{Q}$ ($d = 1, |D_{\mathbb{Q}}| = 1$):
+\begin{itemize}
+\item for every $\mathbb{Q}$-regular $P \in \mathbb{Z}[T, X]$, $|t_0| \le C_1^{\mathrm{reg}}(G,n,m)(h+2)^{r_{\mathrm{inv}}(G)}$, giving $|t_0| \ll_{G,n,m} (\log H)^2$ for every non-abelian finite simple group $G$ (in particular $A_n$ for $n \ge 5$, via the Classification of Finite Simple Groups), every $A_3$ and $A_4$, and every symmetric group $S_n$ with $n \neq 6$ (CFSG-free via Proposition~\ref{prop:rinv}(3)), and $|t_0| \ll_{n,m} (\log H)^3$ for $S_6$ as well as for every $A_n$ ($n \ge 5$) without the Classification of Finite Simple Groups;
+\item for every (possibly non-regular) $P \in \mathbb{Z}[T, X]$ with non-abelian finite simple arithmetic Galois group $G$ (in particular $A_n$ for $n \ge 5$, since simplicity of $A_n$ is elementary and forces $G^{\mathrm{geom}} \in \{A_n, \{1\}\}$), $|t_0| \le C_1^{\mathrm{reg}}(G,n,m)(h+2)^2 \ll_{G,n,m} (\log H)^2$ (via CFSG, and $|t_0| \ll_{n,m} (\log H)^3$ CFSG-free for $A_n$, $n \ge 5$);
+\item for arbitrary (possibly non-regular) $P \in \mathbb{Z}[T, X]$ and general $G$, $|t_0| \le C_1(G,n,m)(h+2)^{2 r_{\mathrm{inv}}(G)}$, giving $|t_0| \ll_{n,m} (\log H)^4$ for non-regular $A_4$ and $S_n$ ($n \neq 6$), and $|t_0| \ll_{n,m} (\log H)^6$ for non-regular $S_6$.
+\end{itemize}
+\end{theorem}
+
+\begin{proof}
+We first treat the constant-field case $G^{\mathrm{geom}} = \{1\}$, i.e.\ $L = k_0(T)$. Let $\alpha_1(T), \dots, \alpha_n(T) \in k_0(T)$ be the $n$ roots of $P(T, X)$, and let $D(T) := c_n(T)\operatorname{Disc}_X(P(T,X)) \in \mathcal{O}_k[T] \setminus \{0\}$ of degree $\delta \le (2n-1)m$ be as in Lemma~\ref{lem:geom}. Since $c_n(T)^{-1} P(T, X)$ is monic over $A := k[T, D(T)^{-1}]$ and $k_0[T, D(T)^{-1}]$ is integrally closed in $k_0(T)$, we have $\alpha_1, \dots, \alpha_n \in k_0[T, D(T)^{-1}]$. For any $t_0 \in k$ with $D(t_0) \neq 0$, the specializations $\alpha_1(t_0), \dots, \alpha_n(t_0) \in k_0$ are the $n$ pairwise distinct roots of $P(t_0, X)$, generating a splitting field $L_{t_0} \subseteq k_0$. Any $\sigma \in \operatorname{Gal}(k_0 / L_{t_0}) \le \operatorname{Gal}(k_0 / k) \cong G$ extends to $k_0[T, D(T)^{-1}]$ fixing $T$, so it permutes the roots via $\sigma(\alpha_i(T)) = \alpha_{\pi_\sigma(i)}(T)$ for some $\pi_\sigma \in S_n$. Evaluating at $T = t_0 \in k$ gives $\alpha_{\pi_\sigma(i)}(t_0) = \sigma(\alpha_i(t_0)) = \alpha_i(t_0)$ for every $i$; distinctness forces $\pi_\sigma = \mathrm{id}$, so $\sigma$ fixes $k(T)(\alpha_1, \dots, \alpha_n) = k_0(T)$ and hence $\sigma = 1$. Thus $L_{t_0} = k_0$ and $\operatorname{Gal}(P(t_0, X)/k) \cong G$ for every $t_0 \in k$ with $D(t_0) \neq 0$. Since $\deg_T(D) = \delta \le (2n-1)m$, at least one integer $t_0 \in \{0, 1, \dots, \delta\} \subset \mathbb{Z} \subseteq \mathcal{O}_k$ satisfies $D(t_0) \neq 0$, yielding $\|t_0\|_\infty \le (2n-1)m$ independently of $h$ and $|D_k|$.
+
+Now let $P(T, X) \in \mathcal{O}_k[T, X]$ be general. By Definition~\ref{def:rinv}, choose conjugacy classes $C_1, \dots, C_r \in \mathrm{Cl}(G)$ ($r = r_{\mathrm{inv}}(G) \ge 1$) such that no proper subgroup of $G$ meets every $C_i$. For each $i \in \{1, \dots, r\}$, put $\bar{C}_i := \rho(C_i) \in \mathrm{Cl}(\operatorname{Gal}(k_0/k))$. We choose distinct prime ideals $\mathfrak{p}_1, \dots, \mathfrak{p}_r$ of $\mathcal{O}_k$ sequentially. At step $i$, set
+\[
+\mathcal{S}_i \;:=\; \bigl\{\mathfrak{p} : \mathfrak{p} \mid |G|\cdot \Delta_{\mathrm{bad}}(P)\bigr\} \cup \{\mathfrak{p}_1, \dots, \mathfrak{p}_{i-1}\}, \qquad B \;:=\; B_{\mathrm{Weil}}(G, n, m).
+\]
+By Lemma~\ref{lem:geom}(1)--(2), $\mathrm{Ram}(k_0/k) \subseteq \mathcal{S}_1$ and
+\[
+L(\mathcal{S}_1) \;\le\; d\log |G| + c_2 d (nm)^2 \bigl(h + \log(2nm)\bigr).
+\]
+We now separate the two regimes:
+\begin{itemize}
+\item \emph{Part~(2) (General $k_0 \supseteq k$):} By Lemma~\ref{lem:geom}(2), $\mathcal{M}(k_0/k) \le \log |D_k| + 2dn\bigl(h + \log(2n(m+1))\bigr) + d\log(2e_0)$. Put
+\begin{align*}
+C_0(G,n,m,d) &\;:=\; 16 c_{\mathrm{Ch}}^2 |G|^2 r^2 + 2 c_{\mathrm{Ch}}\Bigl(|G|^2\bigl(2dn\log(2n(m+1)) + d\log(2|G|) + 1\bigr)^2 \\
+&\qquad + |G|\bigl(c_2 d(nm)^2\log(2nm) + d\log |G| + d B_{\mathrm{Weil}}(G,n,m)\bigr)\Bigr),
+\end{align*}
+and $X := C_0(G,n,m,d)\cdot(h + \log|D_k| + 2)^2$ (bounding $e_0 \le |G|$ and $|G^{\mathrm{geom}}| \le |G|$ so the constant depends only on $(|G|, n, m, d)$). Since $X \ge 16 c_{\mathrm{Ch}}^2 e_0^2 r^2$ and $X \ge 16$ (so $\log X \le X^{1/2}$), the $i-1 < r$ previously chosen primes contribute at most $c_{\mathrm{Ch}} e_0 r \log X \le \tfrac14 X$, leaving $\tfrac34 X$ to dominate $c_{\mathrm{Ch}}(e_0^2 \mathcal{M}(k_0/k)^2 + e_0(L(\mathcal{S}_1) + dB))$ in Lemma~\ref{lem:cheb}.
+\item \emph{Part~(1) ($k$-regular $k_0 = k$, and non-abelian finite simple $G$):} When $k_0 = k$ ($e_0 = 1$), Lemma~\ref{lem:geom}(2) gives $\mathcal{M}(k/k) = \log|D_k| + d\log 2$, which is independent of $h$, while $L(\mathcal{S}_1)$ grows only linearly in $h$. Put
+\begin{align*}
+C_0^{\mathrm{reg}}(G,n,m,d) &\;:=\; 16 c_{\mathrm{Ch}}^2 r^2 + 2 c_{\mathrm{Ch}}\Bigl((d\log 2 + 1)^2 \\
+&\qquad + c_2 d(nm)^2\log(2nm) + d\log|G| + d B_{\mathrm{Weil}}(G,n,m)\Bigr),
+\end{align*}
+and $X_{\mathrm{reg}} := C_0^{\mathrm{reg}}(G,n,m,d)\cdot\bigl(h + (\log|D_k| + 2)^2\bigr)$. Again $X_{\mathrm{reg}} \ge 16 c_{\mathrm{Ch}}^2 r^2$ and $X_{\mathrm{reg}} \ge 16$, so the $i-1 < r$ earlier primes contribute at most $\tfrac14 X_{\mathrm{reg}}$ while $(\log|D_k| + d\log 2)^2$ and $L(\mathcal{S}_1) + dB$ are both absorbed into $\tfrac34 X_{\mathrm{reg}}$, allowing Lemma~\ref{lem:cheb} to apply with $X_{\mathrm{reg}}$. Moreover, if $G$ is non-abelian finite simple, then $G^{\mathrm{geom}} \trianglelefteq G$ is either $G$ (so $P$ is $k$-regular and the $X_{\mathrm{reg}}$ bound applies with $r_{\mathrm{inv}}(G) = 2$ by Proposition~\ref{prop:rinv}(5)) or $\{1\}$ (so the constant-field argument above already gives $\|t_0\|_\infty \le (2n-1)m$, absorbed by taking $C_1^{\mathrm{reg}}, C_1 \ge (2n-1)m$).
+\end{itemize}
+
+In either regime (writing $X^*$ for $X_{\mathrm{reg}}$ in Part~(1) and $X$ in Part~(2)), Lemma~\ref{lem:cheb} produces distinct primes $\mathfrak{p}_1, \dots, \mathfrak{p}_r \nmid |G|\cdot\Delta_{\mathrm{bad}}(P)$ with $B_{\mathrm{Weil}}(G,n,m) < N\mathfrak{p}_i \le X^*$ and $\operatorname{Frob}_{\mathfrak{p}_i}(k_0/k) = \bar{C}_i$. By Lemma~\ref{lem:geom}(4), for each $i = 1, \dots, r$ there exists $a_i \in \mathbb{F}_{\mathfrak{p}_i}^\times$ such that $D(a_i) \not\equiv 0 \pmod{\mathfrak{p}_i}$, $B_0(a_i) \not\equiv 0 \pmod{\mathfrak{p}_i}$, and $P(a_i, X) \bmod \mathfrak{p}_i$ is separable of degree $n$ with Frobenius conjugacy class $C_i$ in $G$. Let $\mathfrak{m} := \mathfrak{p}_1 \cdots \mathfrak{p}_r$, so $N\mathfrak{m} \le (X^*)^r$. By the Chinese Remainder Theorem, pick $t^* \in \mathcal{O}_k$ with $t^* \equiv a_i \pmod{\mathfrak{p}_i}$ for all $i = 1, \dots, r$. By Minkowski's covering bound (Lemma~\ref{lem:minkowski}), there exists $t_0 \in t^* + \mathfrak{m}$ satisfying
+\[
+\|t_0\|_\infty \;\le\; \frac{d}{2}\left(\frac{2}{\pi}\right)^{r_2} |D_k|^{1/2} (N\mathfrak{m})^{1/d} \;\le\; \frac{d}{2}\, |D_k|^{1/2} (X^*)^{r/d}.
+\]
+Because $D(t_0) \equiv D(a_1) \not\equiv 0 \pmod{\mathfrak{p}_1}$, we have $D(t_0) \neq 0$, so $P(t_0, X)$ is separable of degree $n$ over $k$ and the Galois group $H := \operatorname{Gal}(P(t_0, X)/k)$ embeds (up to conjugacy) as a subgroup of $G$. For each $i = 1, \dots, r$, since $D(t_0) \equiv D(a_i) \not\equiv 0 \pmod{\mathfrak{p}_i}$, the prime $\mathfrak{p}_i$ is unramified in the splitting field of $P(t_0, X)$ over $k$, and Dedekind's reduction theorem for the finite \'etale cover $\mathcal{Y}^\circ \to \mathcal{U}$ shows that $\operatorname{Frob}_{\mathfrak{p}_i}$ lies in $H \cap C_i$. Since $H$ meets every $C_1, \dots, C_r$, invariable generation forces $H = G$. Substituting $X^* = X_{\mathrm{reg}}$ or $X$ completes the proof, and the $k = \mathbb{Q}$ specializations follow from Proposition~\ref{prop:rinv}.
+\end{proof}
+
+\begin{remark}[Unconditional $\mathbb{Q}$-regular and simple-group cases, and credit to D\`ebes]\label{rem:uncond-Q}
+When $k = \mathbb{Q}$ and $P$ is $\mathbb{Q}$-regular ($k_0 = \mathbb{Q}$, $e_0 = 1$), the proof of Theorem~\ref{thm:hit-int}(1) requires no analytic input from Theorem~\ref{thm:erh}: Lemma~\ref{lem:cheb} asks only for $r$ rational primes $p_1, \dots, p_r \nmid |G|\Delta_{\mathrm{bad}}(P)$ in $(B_{\mathrm{Weil}}, X_{\mathrm{reg}}]$, which Chebyshev's unconditional estimate $\theta(X) \ge \tfrac12 X$ ($X \ge 17$) supplies directly whenever $X_{\mathrm{reg}} \ge 4(L(\mathcal{S}_1) + 2B_{\mathrm{Weil}} + r\log X_{\mathrm{reg}})$. The same holds for arbitrary (possibly non-regular) covers over $\mathbb{Q}$ whose arithmetic Galois group $G$ is non-abelian finite simple, since the only non-regular case has $G^{\mathrm{geom}} = \{1\}$ and is settled elementarily by $t_0 \in \{0, 1, \dots, \delta\}$. As noted in Section~\ref{sec:intro}, the underlying CRT good-prime mechanism over $\mathbb{Q}$ is due to D\`ebes~\cite[\S3.1--3.3, Thm.~3.1, Add.~3.2, Cor.~3.5--3.6]{Deb16} (which yields $O_{n,m}(\log H)$ for $S_n$-irreducibility via Cor.~3.6 and $(\log H)^{N_G}$ for full Galois groups); the genuinely new features of Theorem~\ref{thm:hit-int} are the explicit varying-field $(\log|D_k|)^2$ dependence (where Theorem~\ref{thm:erh} enters for $d > 1$), the uniform handling of non-regular arithmetic monodromy $G^{\mathrm{geom}} \subsetneq G$, the explicit constants polynomial in $(|G|, n, m)$ for fixed $d$ and $r_{\mathrm{inv}}(G)$, and the exact invariable generation number $r_{\mathrm{inv}}(G) = 2$ across non-abelian finite simple groups, $A_n$ ($n \ge 4$), and $S_n$ ($n \ge 3, n \neq 6$).
+\end{remark}
+
+\subsection{Effective prime-element specializations with local congruences}
+
+We now prove our main result, Theorem~\ref{thm:A}, which forces the specialization parameter itself to be a prime element $\pi \in \mathcal{O}_k$ satisfying simultaneous congruence prescriptions at an arbitrary finite set $S$ of good primes. Here the Extended Riemann Hypothesis enters genuinely even over $k = \mathbb{Q}$, through the abelian ray-class prime bound of Remark~\ref{rem:ray-class}.
+
+\begin{theorem}[Effective prime-element Hilbert irreducibility]\label{thm:hit-prime}
+Retain the hypotheses and notation of Theorem~\ref{thm:hit-int}. Let $S$ be any finite set of prime ideals of $\mathcal{O}_k$ disjoint from $\{\mathfrak{p} : \mathfrak{p} \mid |G|\cdot\Delta_{\mathrm{bad}}(P)\}$ (possibly $S = \emptyset$), and for each $v \in S$ let $e_v \ge 1$ and $b_v \in \mathcal{O}_k$ satisfy $(b_v, v) = (1)$. Set $\mathfrak{m}_S := \prod_{v \in S} v^{e_v}$ (with $N\mathfrak{m}_S = 1$ if $S = \emptyset$) and $Q_S := \prod_{v \in S} Nv$. Then there exists a prime element $\pi \in \mathcal{O}_k$---meaning the principal ideal $\mathfrak{q} := (\pi)$ is a prime ideal of $\mathcal{O}_k$, chosen positive when $k = \mathbb{Q}$---such that:
+\begin{enumerate}
+\item $P(\pi, X)$ is separable of degree $n$ with $\operatorname{Gal}(P(\pi, X)/k) \cong G$;
+\item $\pi \equiv b_v \pmod{v^{e_v}}$ for every $v \in S$;
+\item the norm $N\mathfrak{q} = |N_{k/\mathbb{Q}}(\pi)|$ satisfies the explicit bounds below, where $C_2^{\mathrm{reg}}(G,n,m,d)$ and $C_2(G,n,m,d)$ are effectively computable:
+\begin{itemize}
+\item \emph{($k$-regular covers and arbitrary covers with non-abelian finite simple $G$.)} If $P$ is $k$-regular ($k_0 = k$), or if $G$ is any non-abelian finite simple group (regular or non-regular, with $r_{\mathrm{inv}}(G) = 2$), then
+\begin{align*}
+N\mathfrak{q} &\;\le\; C_2^{\mathrm{reg}}(G, n, m, d)\, h_k^2\, (N\mathfrak{m}_S)^2 \cdot \bigl(\log Q_S + h + (\log|D_k| + 2)^2\bigr)^{2 r_{\mathrm{inv}}(G)} \\
+&\qquad \cdot \Bigl(\log(|D_k| N\mathfrak{m}_S) + \log\bigl(\log Q_S + h + \log|D_k| + 2\bigr) + 1\Bigr)^2.
+\end{align*}
+\item \emph{(Arbitrary non-regular covers $k_0 \supseteq k$.)} In general,
+\begin{align*}
+N\mathfrak{q} &\;\le\; C_2(G, n, m, d)\, h_k^2\, (N\mathfrak{m}_S)^2 \cdot \bigl(\log Q_S + (h + \log|D_k| + 2)^2\bigr)^{2 r_{\mathrm{inv}}(G)} \\
+&\qquad \cdot \Bigl(\log(|D_k| N\mathfrak{m}_S) + \log\bigl(\log Q_S + h + \log|D_k| + 2\bigr) + 1\Bigr)^2.
+\end{align*}
+\end{itemize}
+\end{enumerate}
+In particular, when $k = \mathbb{Q}$ and $S = \emptyset$ ($h_{\mathbb{Q}} = 1, |D_{\mathbb{Q}}| = 1$), there is a rational prime $p$ with $\operatorname{Gal}(P(p, X)/\mathbb{Q}) \cong G$ satisfying:
+\begin{itemize}
+\item $p \le C_2^{\mathrm{reg}}(G, n, m)\,(h + 2)^{2 r_{\mathrm{inv}}(G)}(\log(h + 2))^2$ for every $\mathbb{Q}$-regular $P$, giving $p \ll_{G,n,m} (\log H)^4 (\log\log H)^2$ for every non-abelian finite simple group $G$ (in particular $A_n$ for $n \ge 5$, regular or non-regular, via CFSG), every $\mathbb{Q}$-regular $A_3$ and $A_4$, and every $\mathbb{Q}$-regular $S_n$ with $n \neq 6$ (via Proposition~\ref{prop:rinv}(3)), and $p \ll_{n,m} (\log H)^6 (\log\log H)^2$ for $\mathbb{Q}$-regular $S_6$ and CFSG-free for all (regular or non-regular) $A_n$ ($n \ge 5$);
+\item $p \le C_2(G, n, m)\,(h + 2)^{4 r_{\mathrm{inv}}(G)}(\log(h + 2))^2$ in complete generality, giving $(\log H)^8 (\log\log H)^2$ for non-regular $A_4$ and $S_n$ ($n \neq 6$), and $(\log H)^{12}(\log\log H)^2$ for non-regular $S_6$.
+\end{itemize}
+\end{theorem}
+
+\begin{proof}
+We first dispose of the constant-field case $G^{\mathrm{geom}} = \{1\}$ (required when $G$ is non-abelian finite simple and $P$ is non-regular). Include $S$ in the avoided set $\mathcal{S}_1 := \{\mathfrak{p} : \mathfrak{p} \mid |G|\cdot\Delta_{\mathrm{bad}}(P)\} \cup S$ and apply Lemma~\ref{lem:cheb} to $E = k$ ($e_0 = 1$) with threshold $B := B_{\mathrm{Weil}}(G,n,m) > (2nm)^2 \ge 8nm > (2n-1)m + 1 \ge \delta + 1$ (since $|G^{\mathrm{geom}}| \ge 1$, $n \ge 2$, and $m \ge 1$) to obtain a single prime ideal $\mathfrak{p}_1 \notin \mathcal{S}_1$ with $\delta + 1 < N\mathfrak{p}_1 \le X_S^{\mathrm{reg}} := C_0^{\mathrm{reg}}(G,n,m,d)\bigl(\log Q_S + h + (\log|D_k| + 2)^2\bigr)$. Since $\mathfrak{p}_1 \nmid \operatorname{lc}(D)$, the reduced polynomial $D(T) \bmod \mathfrak{p}_1$ is nonzero of degree $\delta < N\mathfrak{p}_1 - 1 = |\mathbb{F}_{\mathfrak{p}_1}^\times|$, so there exists $a_1 \in \mathbb{F}_{\mathfrak{p}_1}^\times$ with $D(a_1) \not\equiv 0 \pmod{\mathfrak{p}_1}$. Setting $\mathfrak{m} := \mathfrak{m}_S \mathfrak{p}_1$ (so $N\mathfrak{m} \le (N\mathfrak{m}_S) X_S^{\mathrm{reg}}$) and lifting via Remark~\ref{rem:ray-class} exactly as below produces a prime element $\pi \in \mathcal{O}_k$ with $\pi \equiv b_v \pmod{v^{e_v}}$ ($v \in S$) and $D(\pi) \equiv D(a_1) \not\equiv 0 \pmod{\mathfrak{p}_1}$. Thus $D(\pi) \neq 0$, which by the constant-field argument in Theorem~\ref{thm:hit-int} forces $\operatorname{Gal}(P(\pi, X)/k) \cong G$, with a norm bound strictly stronger than the $r_{\mathrm{inv}}(G) = 2$ bound.
+
+In all remaining cases (either $k$-regular $k_0 = k$, or general $k_0 \supseteq k$), include $S$ in the avoided set $\mathcal{S}_1 := \{\mathfrak{p} : \mathfrak{p} \mid |G|\cdot\Delta_{\mathrm{bad}}(P)\} \cup S$, which increases $L(\mathcal{S}_1)$ by at most $\log Q_S$. Applying Lemma~\ref{lem:cheb} sequentially to $E = k_0/k$ as in Theorem~\ref{thm:hit-int} produces $r = r_{\mathrm{inv}}(G)$ distinct prime ideals $\mathfrak{p}_1, \dots, \mathfrak{p}_r \notin \mathcal{S}_1$ satisfying $B_{\mathrm{Weil}}(G,n,m) < N\mathfrak{p}_i \le X_S^*$ and $\operatorname{Frob}_{\mathfrak{p}_i}(k_0/k) = \bar{C}_i$, where
+\[
+X_S^* \;:=\; \begin{cases}
+C_0^{\mathrm{reg}}(G,n,m,d)\cdot\bigl(\log Q_S + h + (\log|D_k| + 2)^2\bigr) & \text{if } k_0 = k, \\
+C_0(G,n,m,d)\cdot\bigl(\log Q_S + (h + \log|D_k| + 2)^2\bigr) & \text{in general.}
+\end{cases}
+\]
+By Lemma~\ref{lem:geom}(4), for each $i = 1, \dots, r$ there exists $a_i \in \mathbb{F}_{\mathfrak{p}_i}^\times$ with $D(a_i) \not\equiv 0 \pmod{\mathfrak{p}_i}$ and Frobenius conjugacy class $C_i$.
+
+Set $\mathfrak{m} := \mathfrak{m}_S \cdot \mathfrak{p}_1 \cdots \mathfrak{p}_r$. Because $\mathfrak{m}_S$ and $\mathfrak{p}_1, \dots, \mathfrak{p}_r$ are pairwise coprime, the Chinese Remainder Theorem yields $t^* \in \mathcal{O}_k$ (chosen with $t^* \in \mathbb{Z}_{>0}$ when $k = \mathbb{Q}$) satisfying
+\[
+t^* \equiv a_i \pmod{\mathfrak{p}_i} \quad (1 \le i \le r), \qquad t^* \equiv b_v \pmod{v^{e_v}} \quad (v \in S).
+\]
+Since $a_i \in \mathbb{F}_{\mathfrak{p}_i}^\times$ and $(b_v, v) = (1)$ for every $v \in S$, the principal ideal $(t^*)$ is coprime to $\mathfrak{m}$, and
+\begin{equation}\label{eq:m-norm}
+N\mathfrak{m} \;=\; (N\mathfrak{m}_S)\prod_{i=1}^r N\mathfrak{p}_i \;\le\; (N\mathfrak{m}_S)\,(X_S^*)^r.
+\end{equation}
+
+Let $H_{\mathfrak{m}}/k$ be the ordinary ray class field of $k$ modulo $\mathfrak{m}$, with ray class group $\Gamma_{\mathfrak{m}} := I(\mathfrak{m}) / P_{\mathfrak{m}, 1}$, where $P_{\mathfrak{m}, 1} = \{(\alpha) : \alpha \in k^\times,\; \alpha \equiv 1 \pmod{\mathfrak{m}}\}$. From the exact sequence
+\[
+1 \longrightarrow \mathcal{O}_k^\times / \mathcal{O}_{k, \mathfrak{m}, 1}^\times \longrightarrow (\mathcal{O}_k/\mathfrak{m})^\times \longrightarrow \Gamma_{\mathfrak{m}} \longrightarrow \mathrm{Cl}(\mathcal{O}_k) \longrightarrow 1,
+\]
+we have $|\Gamma_{\mathfrak{m}}| \le h_k\, \varphi_k(\mathfrak{m}) \le h_k\, N\mathfrak{m}$. When $k = \mathbb{Q}$, we pass instead to the narrow ray class field $H_{\mathfrak{m}\infty}/\mathbb{Q}$ with narrow ray class group $\Gamma_{\mathfrak{m}\infty} := I(\mathfrak{m})/P_{\mathfrak{m}\infty, 1}$ (requiring $\alpha > 0$), which satisfies $|\Gamma_{\mathfrak{m}\infty}| \le 2^{r_1}|\Gamma_{\mathfrak{m}}| \le 2^d h_k\, N\mathfrak{m}$. Writing $\widetilde{\Gamma}$ for $\Gamma_{\mathfrak{m}}$ (when $k \neq \mathbb{Q}$) or $\Gamma_{\mathfrak{m}\infty}$ (when $k = \mathbb{Q}$), we have $|\widetilde{\Gamma}| \le 2^d h_k\, N\mathfrak{m}$ uniformly.
+
+Applying Remark~\ref{rem:ray-class} to the abelian extension $H_{\mathfrak{m}}/k$ (respectively $H_{\mathfrak{m}\infty}/\mathbb{Q}$) and the single ray class $\mathcal{C} := [(t^*)] \in \widetilde{\Gamma}$, we obtain a prime ideal $\mathfrak{q} \nmid \mathfrak{m}$ of $\mathcal{O}_k$ in the class $\mathcal{C}$ with
+\[
+N\mathfrak{q} \;\le\; c'_{\mathrm{Ch}}\, |\widetilde{\Gamma}|^2 \bigl(\log(|D_k| N\mathfrak{m}) + d\bigr)^2 \;\le\; 4^d c'_{\mathrm{Ch}}\, h_k^2\, (N\mathfrak{m})^2 \bigl(\log(|D_k| N\mathfrak{m}) + d\bigr)^2.
+\]
+Because $[\mathfrak{q}] = [(t^*)]$ in $\widetilde{\Gamma}$, there exists $\alpha \in k^\times$ satisfying $\alpha \equiv 1 \pmod{\mathfrak{m}}$ (and $\alpha > 0$ when $k = \mathbb{Q}$) such that $\mathfrak{q} = (\alpha)(t^*) = (\alpha t^*)$. Set $\pi := \alpha t^*$. Since $(\pi) = \mathfrak{q} \subset \mathcal{O}_k$, we have $\pi \in \mathcal{O}_k$, and $\pi$ is a prime element generating $\mathfrak{q}$ with $|N_{k/\mathbb{Q}}(\pi)| = N\mathfrak{q}$ (and $\pi > 0$ when $k = \mathbb{Q}$). For every prime ideal $\mathfrak{w} \mid \mathfrak{m}$ with exact exponent $e_{\mathfrak{w}} = v_{\mathfrak{w}}(\mathfrak{m})$, the congruence $\alpha \equiv 1 \pmod{\mathfrak{m}}$ gives $v_{\mathfrak{w}}(\alpha - 1) \ge e_{\mathfrak{w}}$; since $t^* \in \mathcal{O}_k$, it follows that $v_{\mathfrak{w}}(\pi - t^*) = v_{\mathfrak{w}}(t^*(\alpha - 1)) \ge e_{\mathfrak{w}}$, and because $\pi - t^* \in \mathcal{O}_k$ this yields $\pi \equiv t^* \pmod{\mathfrak{m}}$ in $\mathcal{O}_k$.
+
+Consequently $\pi \equiv b_v \pmod{v^{e_v}}$ for all $v \in S$ and $\pi \equiv a_i \pmod{\mathfrak{p}_i}$ for all $i = 1, \dots, r$. Just as in Theorem~\ref{thm:hit-int}, $D(\pi) \equiv D(a_1) \not\equiv 0 \pmod{\mathfrak{p}_1}$ implies $D(\pi) \neq 0$, and the Frobenius classes $C_1, \dots, C_r$ at $\mathfrak{p}_1, \dots, \mathfrak{p}_r$ force $\operatorname{Gal}(P(\pi, X)/k) \cong G$. Substituting~\eqref{eq:m-norm} and noting that $\log X_S^* \ll_{G,n,m,d} \log(\log Q_S + h + \log|D_k| + 2) + 1$ gives the stated bounds on $N\mathfrak{q}$.
+\end{proof}
+\section{Effective Grunwald--Wang for regular covers}\label{sec:grunwald}
+
+We now combine Lemmas~\ref{lem:geom} and~\ref{lem:minkowski} with Theorems~\ref{thm:hit-int} and~\ref{thm:hit-prime} and the specialization framework of Beckmann~\cite{Bec91} and D\`ebes--Ghazi~\cite{DG12} to obtain explicit polynomial-in-$(Q_S Q_{\mathrm{ram}})$ discriminant bounds for prescribed local extensions---both unramified and totally tamely ramified---for arbitrary finite groups $G$ (including non-solvable groups such as $S_n$, $A_n$, and rigid sporadic groups) admitting a $k$-regular Galois cover $Y \to \mathbb{P}^1_k$, together with prime-element and non-regular variants. Figure~\ref{fig:tame-discriminant} illustrates the local congruence geometry at $S_{\mathrm{unr}}$ and $S_{\mathrm{ram}}$ and the resulting global discriminant control.
+
+\begin{figure}[t]
+\centering
+\definecolor{etaleFill}{RGB}{235,246,240}
+\definecolor{etaleDraw}{RGB}{18,70,48}
+\definecolor{ramFill}{RGB}{253,242,240}
+\definecolor{ramDraw}{RGB}{165,42,42}
+\definecolor{slateDraw}{RGB}{65,80,100}
+\definecolor{slateFill}{RGB}{242,245,249}
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+  x=1.0cm, y=1.0cm,
+  font=\footnotesize,
+  >=Stealth,
+  panelBox/.style={rounded corners=4pt, draw=gray!45, line width=0.6pt, fill=white},
+  cardBox/.style={rounded corners=3pt, line width=0.65pt, inner sep=5.5pt, align=flush left},
+]
+  \draw[panelBox] (0.0, 2.30) rectangle (7.60, 7.65);
+  \node[font=\footnotesize\bfseries, anchor=west, text=etaleDraw] at (0.24, 7.34)
+    {(a) Unramified $v \in S_{\mathrm{unr}}$ \normalfont(mod $v$)};
+
+  \draw[slateDraw, line width=0.9pt] (0.55, 3.68) -- (6.95, 3.68);
+  \node[font=\scriptsize, text=slateDraw, anchor=west] at (7.00, 3.68) {$\mathbb{P}^1$};
+
+  \fill[ramDraw] (1.35, 3.68) circle (2.2pt);
+  \node[font=\scriptsize, text=ramDraw, anchor=north] at (1.35, 3.55) {$B_0=0$};
+  \fill[slateDraw] (6.45, 3.68) circle (2.0pt);
+  \node[font=\scriptsize, text=slateDraw, anchor=north] at (6.45, 3.55) {$\infty$};
+
+  \fill[etaleDraw] (3.95, 3.68) circle (2.6pt);
+  \node[font=\scriptsize\bfseries, text=etaleDraw, anchor=north] at (3.95, 3.48)
+    {$t_0 \equiv a_v \pmod v$};
+  \node[font=\scriptsize, text=gray!40!black, anchor=north] at (3.95, 3.04)
+    {$B_0(a_v), D(a_v) \not\equiv 0 \pmod v$};
+
+  \draw[etaleDraw, densely dashed, line width=0.7pt] (3.95, 3.77) -- (3.95, 6.45);
+
+  \foreach \yy in {4.78, 5.42, 6.06} {
+    \draw[etaleDraw, line width=0.95pt] (1.95, \yy) .. controls (3.20, \yy+0.12) and (4.70, \yy-0.12) .. (5.95, \yy);
+    \fill[etaleDraw] (3.95, \yy) circle (2.2pt);
+  }
+  \node[font=\scriptsize, text=etaleDraw, anchor=east] at (1.85, 5.42) {$\mathcal{Y}^\circ_{\mathcal{O}_{k_v}}$};
+  \draw[->, slateDraw, line width=0.65pt] (1.42, 5.08) -- node[left=1pt, font=\scriptsize] {\'etale} (1.42, 4.16);
+
+  \draw[->, etaleDraw, line width=0.65pt, bend right=36] (4.15, 4.84) to (4.15, 5.36);
+  \draw[->, etaleDraw, line width=0.65pt, bend right=36] (4.15, 5.48) to (4.15, 6.00);
+  \node[font=\scriptsize, text=etaleDraw, anchor=west, align=left,
+        fill=etaleFill, draw=etaleDraw, rounded corners=2pt, inner sep=2.8pt]
+        at (4.65, 6.55) {$\mathrm{Frob}_v \in C_v$\\[-1pt]$v(\mathfrak{d}_{L/k}) = 0$};
+
+  \draw[panelBox] (7.90, 2.30) rectangle (15.50, 7.65);
+  \node[font=\footnotesize\bfseries, anchor=west, text=ramDraw] at (8.14, 7.34)
+    {(b) Tamely ramified $v \in S_{\mathrm{ram}}$ \normalfont(mod $v^2$)};
+
+  \draw[slateDraw, line width=0.9pt] (8.40, 3.68) -- (14.85, 3.68);
+  \node[font=\scriptsize, text=slateDraw, anchor=west] at (14.90, 3.68) {$\mathbb{P}^1$};
+
+  \fill[ramDraw] (10.20, 3.68) circle (2.6pt);
+  \node[font=\scriptsize\bfseries, text=ramDraw, anchor=north] at (9.68, 3.52) {$b_v$};
+  \fill[etaleDraw] (11.70, 3.68) circle (2.6pt);
+  \node[font=\scriptsize\bfseries, text=etaleDraw, anchor=north] at (12.35, 3.48)
+    {$t_0 \equiv b_v + c_v\pi_v u_v \pmod{v^2}$};
+
+  \draw[<->, ramDraw, line width=0.65pt] (10.28, 3.86) -- node[above=0.5pt, font=\scriptsize] {$v^1$} (11.62, 3.86);
+
+  \draw[ramDraw, dotted, line width=0.75pt] (10.20, 3.77) -- (10.20, 5.32);
+  \draw[etaleDraw, densely dashed, line width=0.7pt] (11.70, 3.77) -- (11.70, 6.22);
+
+  \draw[ramDraw, line width=1.05pt] (10.20, 5.32) .. controls (10.85, 5.75) and (11.75, 6.02) .. (13.45, 6.12);
+  \draw[ramDraw, line width=1.05pt] (10.20, 5.32) .. controls (10.95, 5.40) and (11.85, 5.45) .. (13.45, 5.48);
+  \draw[ramDraw, line width=1.05pt] (10.20, 5.32) .. controls (10.85, 4.89) and (11.75, 4.62) .. (13.45, 4.52);
+  \fill[ramDraw] (10.20, 5.32) circle (2.8pt);
+  \node[font=\scriptsize\bfseries, text=ramDraw, anchor=east, align=right] at (10.05, 5.34)
+    {$\tilde{b}_v \in \mathcal{Y}(\mathcal{O}_{k_v})$\\[-1pt]\normalfont($e_v$ sheets)};
+
+  \fill[etaleDraw] (11.70, 5.91) circle (2.1pt);
+  \fill[etaleDraw] (11.70, 5.43) circle (2.1pt);
+  \fill[etaleDraw] (11.70, 4.73) circle (2.1pt);
+
+  \node[font=\scriptsize, text=ramDraw, anchor=west, align=left,
+        fill=ramFill, draw=ramDraw, rounded corners=2pt, inner sep=2.8pt]
+        at (11.72, 6.66) {$T - b_v = c_v w^{e_v}$ (Hensel)\\[-1pt]$I_v = \langle\tau_v\rangle,\ |I_v|=e_v$};
+  \node[font=\scriptsize, text=slateDraw, anchor=north, align=center] at (11.72, 3.04)
+    {$L_v = k_v\bigl((\pi_v u_v)^{1/e_v}\bigr)$,\quad $v(\mathfrak{d}_{L/k}) = |G|(1 - 1/e_v)$};
+
+  \node[font=\footnotesize\bfseries, anchor=west, text=slateDraw] at (0.0, 1.92)
+    {Global discriminant control (Step~3): \normalfont every ramified prime $\mathfrak{q}$ divides $|G|\cdot\Delta_{\mathrm{bad}}(P)\cdot B_0(t_0)$};
+
+  \node[cardBox, fill=slateFill, draw=slateDraw, anchor=north west]
+    at (0.0, 1.60) {\parbox[t][2.92cm][t]{7.18cm}{\raggedright
+    \textbf{\color{slateDraw}1. General $k$-regular cover ($b = \deg_T B_0$)}\\[3pt]
+    {\scriptsize Good $\mathfrak{q}\mid B_0(t_0)$: tame inertia $e_{\mathfrak{q}} \le e_{\max} \implies v_{\mathfrak{q}}(\mathfrak{d}_{L/k}) \le |G|(1-1/e_{\max})$.}\\[2pt]
+    {\scriptsize Bad $\mathfrak{q}\mid |G|\Delta_{\mathrm{bad}}(P)$: bounded by Serre~\cite[Prop.~5]{Ser81} in $H(P), |G|$.}\\[2pt]
+    {\scriptsize $|D_L| \ll_{Y,k} \bigl(Q_S Q_{\mathrm{ram}}\,(\log(Q_S+2))^{r_{\mathrm{inv}}}\bigr)^{b|G|(1-1/e_{\max})}$.}}};
+
+  \node[cardBox, fill=etaleFill, draw=etaleDraw, anchor=north west]
+    at (7.90, 1.60) {\parbox[t][2.92cm][t]{7.18cm}{\raggedright
+    \textbf{\color{etaleDraw}2. $3$-branch-point $\{0,1,\infty\}$ cover (Part~(2))}\\[3pt]
+    {\scriptsize Branch divisor $\{0,1,\infty\}$ is finite \'etale everywhere; purity ignores apparent zeros.}\\[2pt]
+    {\scriptsize Coprimality $(t_0)+(t_0-1)=\mathcal{O}_k$ splits ramification over $0$ ($e(0)$) and $1$ ($e(1)$).}\\[2pt]
+    {\scriptsize Exponent drops to $|G|(2 - 1/e(0) - 1/e(1))$ (e.g.\ $S_n$ and Monster $\mathbb{M}$).}}};
+\end{tikzpicture}}
+\caption{Local-to-global geometry of Theorem~\ref{thm:C}. (a)~At each good unramified place $v \in S_{\mathrm{unr}}$, Lemma~\ref{lem:geom}(4) and Hensel's lemma yield a congruence $t_0 \equiv a_v \pmod v$ away from $\{B_0 = 0\}$ forcing an unramified fiber with Frobenius class $C_v$. (b)~At each good tamely ramified place $v \in S_{\mathrm{ram}}$, a $k_v$-rational point $\tilde{b}_v \in Y(k_v)$ over a branch point $b_v$ normalizes the cover locally to $T - b_v = c_v w^{e_v}$; the mod-$v^2$ congruence $t_0 \equiv b_v + c_v\pi_v u_v \pmod{v^2}$ forces the prescribed totally tamely ramified extension $L_v = k_v\bigl((\pi_v u_v)^{1/e_v}\bigr)$ via Beckmann's inertia theorem~\cite{Bec91}. Bottom: globally, every prime ramifying in $L_{t_0}/k$ divides $|G|\,\Delta_{\mathrm{bad}}(P)\,B_0(t_0)$, yielding polynomial-in-$(Q_S Q_{\mathrm{ram}})$ discriminant bounds, sharpened for $\{0,1,\infty\}$-branched covers by $(t_0)+(t_0-1)=\mathcal{O}_k$.}
+\label{fig:tame-discriminant}
+\end{figure}
+
+Prior quantitative work on regular specializations focused primarily on unramified prescriptions along contiguous prime intervals. Over $\mathbb{Q}$, D\`ebes and Ghazi~\cite[Thm.~1.2, Prop.~2.2, Cor.~4.1]{DG12} produced unramified Hilbert--Grunwald specializations at good primes $m_0 < p \le x$ with $0 \le t_0(x) \le \beta \prod_{p \in S_x} p$ and $\log|D_{L_{t_0(x)}}| \le \delta_f x$ (for a cover-dependent constant $\delta_f > 0$). Subsequently, D\`ebes~\cite[Thm.~1.1]{Deb17} and Motte~\cite{Mot23} established power-type lower bounds $N(F/k(T), y, \mathcal{F}_y) \ge y^{(1-1/|G|)/\delta_f}$ counting bounded-discriminant specializations over $\mathbb{Q}$ and general number fields $k$ with prescribed unramified Frobenius classes on contiguous intervals of primes. Local obstructions and Hilbert--Grunwald specialization properties over number fields were analyzed further by K\"onig, Legrand, and Neftin~\cite{KLN19} and K\"onig and Neftin~\cite{KN23}; in complementary qualitative directions, Boughattas and Neftin~\cite{BN26} treated homogeneous spaces with non-solvable stabilisers and Jaswal~\cite{Jas26} solved the Grunwald problem for $A_6$ over $\mathbb{Q}$ including the wild places $2, 3, 5$, and $\infty$. Theorem~\ref{thm:grunwald} below complements these results by providing explicit, uniform discriminant exponents across all parameters $(|D_k|, H(P), Q_S, Q_{\mathrm{ram}})$ for arbitrary sparse sets $S$, simultaneously accommodating totally tamely ramified local data $S_{\mathrm{ram}}$, sharpening the exponent for $3$-branch-point $\{0,1,\infty\}$ models, and extending to prime-element specializations and non-regular covers.
+
+We can now state the full quantitative version of Theorem~\ref{thm:C}.
+
+\begin{theorem}[Effective Grunwald--Wang for regular covers]\label{thm:grunwald}
+Let $k$ be a number field of degree $d$ and discriminant $D_k$. Let $f : Y \to \mathbb{P}^1_k$ be a $k$-regular Galois cover with finite Galois group $G$ (possibly non-solvable, $|G| \ge 2$), whose function field $k(Y)$ is the splitting field over $k(T)$ of an irreducible polynomial $P(T, X) \in \mathcal{O}_k[T, X]$ of degrees $n = \deg_X(P) \ge 2$ and $m = \deg_T(P) \ge 1$ and logarithmic height $h = h(P)$. (Since $G = G^{\mathrm{geom}} \neq \{1\}$, Lemma~\ref{lem:geom}(3) ensures $\delta \ge 1$ and $b \ge 1$.) Let $B_0(T) \in \mathcal{O}_k[T]$ of degree $b = \deg_T(B_0) \in [1, (2n-1)m]$ be the squarefree discriminant-support polynomial (whose zero set contains the finite branch locus) and $\Delta_{\mathrm{bad}}(P) \in \mathcal{O}_k \setminus \{0\}$ the bad-reduction element of Lemma~\ref{lem:geom}, and define the finite bad-place set
+\begin{equation}\label{eq:s-bad}
+S_{\mathrm{bad}}(P) \;:=\; \{\mathfrak{p} : \mathfrak{p} \mid |G| \cdot \Delta_{\mathrm{bad}}(P)\} \;\cup\; \{\mathfrak{p} : N\mathfrak{p} \le B_{\mathrm{Weil}}(G, n, m)\}.
+\end{equation}
+Let $S = S_{\mathrm{unr}} \sqcup S_{\mathrm{ram}}$ be any finite set of finite places of $k$ disjoint from $S_{\mathrm{bad}}(P)$, with $Q_S := \prod_{v \in S} Nv$ and $Q_{\mathrm{ram}} := \prod_{v \in S_{\mathrm{ram}}} Nv$. For each $v \in S$, let $L_v / k_v$ be a local Galois extension with Galois group $D_v \le G$ satisfying:
+\begin{itemize}
+\item \emph{(Unramified places $v \in S_{\mathrm{unr}}$.)} $L_v / k_v$ is an arbitrary unramified cyclic extension with $D_v = \langle g_v \rangle \le G$, corresponding to a prescribed Frobenius conjugacy class $C_v \subset G$.
+\item \emph{(Tamely ramified places $v \in S_{\mathrm{ram}}$.)} $L_v / k_v$ is any totally tamely ramified cyclic extension of degree $e_v$ ($Nv \equiv 1 \pmod{e_v}$) such that $f : Y \to \mathbb{P}^1_k$ possesses a finite $k_v$-rational branch point $b_v \in \{B_0(T) = 0\}(k_v)$ with inertia generator $\tau_v \in G$ of order $e_v$ lifting to a $k_v$-rational point $\tilde{b}_v \in Y(k_v)$.
+\end{itemize}
+Let $e_{\max} := \max_{\beta} \operatorname{ord}(\tau_\beta) \le \exp(G)$ be the maximum ramification index of $f$ over finite branch points (with the convention $e_{\max} := 1$ when $f$ has empty finite branch locus, as occurs for geometrically constant non-regular covers in part~(3)). Then:
+\begin{enumerate}
+\item \emph{(Integral realization and explicit polynomial discriminant bound.)} There exists $t_0 \in \mathcal{O}_k$ such that the specialized splitting field $L = L_{t_0}/k$ of $P(t_0, X)$ is a Galois $G$-extension of $k$ satisfying $L \otimes_k k_v \cong L_v^{[G : D_v]}$ (i.e.\ completion $L_v/k_v$ at every $v \in S$), with global discriminant bounded explicitly by
+\begin{multline}\label{eq:gw-disc-full}
+|D_L| \;\le\; C_3(G, n, m, d) \cdot |D_k|^{|G| + \frac{d b}{2}|G|(1 - 1/e_{\max})} \cdot H(P)^{c_3 d (nm)^2 |G|} \\
+\cdot (Q_S Q_{\mathrm{ram}})^{b |G|(1 - 1/e_{\max})} \cdot \Bigl(\log Q_S + h + (\log|D_k| + 2)^2\Bigr)^{r_{\mathrm{inv}}(G)\, b |G|(1 - 1/e_{\max})},
+\end{multline}
+where $C_3(G, n, m, d)$ and $c_3 > 0$ are effectively computable. In particular, for any fixed $k$-regular cover $Y \to \mathbb{P}^1_k$ as $S$ varies arbitrarily,
+\begin{equation}\label{eq:gw-disc-fixed}
+|D_L| \;\ll_{Y, k}\; (Q_S Q_{\mathrm{ram}})^{b |G|(1 - 1/e_{\max})} \cdot \bigl(\log(Q_S + 2)\bigr)^{r_{\mathrm{inv}}(G)\, b |G|(1 - 1/e_{\max})}.
+\end{equation}
+\item \emph{(Three-branch-point $\{0, 1, \infty\}$ sharpening.)} Suppose $f : Y \to \mathbb{P}^1_k$ has geometric branch locus contained in $\{0, 1, \infty\}$ with inertia orders $e(0), e(1)$ over $0$ and $1$ respectively (covering $3$-branch-point $\mathbb{Q}$-regular Galois covers such as the Galois closure of the normalized degree-$n$ trinomial cover $(n-1)X^n - n X^{n-1} + T = 0$ for $S_n$ ($n \ge 3$), whose finite critical values are $T = 0$ with $e(0) = n - 1$ and $T = 1$ with $e(1) = 2$, and Thompson's rigid $(2A, 3B, 29A)$ model for the Monster $\mathbb{M}$; see~\cite[Ch.~I]{MM18}). For an adapted polynomial presentation without apparent singularities in which both $0$ and $1$ are actual branch points one has $B_0(T) = \operatorname{lc}(D)\,T(T-1)$ directly, and for any polynomial presentation $P(T, X)$ of $f$ (with bad primes controlled by $|G|\cdot\Delta_{\mathrm{bad}}(P)$) and fixed $Y/k$ as $S$ varies,
+\begin{equation}\label{eq:gw-belyi}
+|D_L| \;\ll_{Y, k}\; (Q_S Q_{\mathrm{ram}})^{|G|(2 - 1/e(0) - 1/e(1))} \cdot \bigl(\log(Q_S + 2)\bigr)^{r_{\mathrm{inv}}(G)\,|G|(2 - 1/e(0) - 1/e(1))}.
+\end{equation}
+\item \emph{(Prime-element realization and non-regular covers.)} Whenever $b_v \not\equiv 0 \pmod v$ for every $v \in S_{\mathrm{ram}}$ (which for $\{0, 1, \infty\}$-branched covers holds uniformly for all $v \nmid 2$ after shifting $T \mapsto T - 1$ to move $\{0, 1\} \mapsto \{1, 2\}$, and for general covers can be arranged for any fixed finite $S_{\mathrm{ram}}$ by shifting $T \mapsto T - a_0$ and updating $P$), the same local prescriptions at $S$ are realized by a prime element $\pi \in \mathcal{O}_k$ ($\mathfrak{q} = (\pi)$ prime) with $N\mathfrak{q}$ bounded by Theorem~\ref{thm:hit-prime} (taking $N\mathfrak{m}_S = Q_S Q_{\mathrm{ram}}$). Moreover, parts~(1)--(2) and the prime-element realization above extend to non-regular covers ($k_0 \supsetneq k$) provided $\operatorname{Frob}_v(k_0/k) = \rho(C_v)$ for every $v \in S_{\mathrm{unr}}$ and, at every $v \in S_{\mathrm{ram}}$, the $k_v$-rational branch-point lift hypothesis is retained and $k_0$ splits completely at $v$, upon replacing $\log Q_S + h + (\log|D_k| + 2)^2$ by $\log Q_S + (h + \log|D_k| + 2)^2$ in~\eqref{eq:gw-disc-full}. When $f$ is geometrically constant ($G^{\mathrm{geom}} = \{1\}$, including both $\delta = 0$ and positive-degree apparent-discriminant models such as $X^2 - 2T^2$), the finite branch locus is empty, $e_{\max} = 1$, $S_{\mathrm{ram}} = \emptyset$, and every specialization $t_0$ with $D(t_0) \neq 0$ produces $L = k_0$ with $|D_L| = |D_{k_0}|$ bounded by Lemma~\ref{lem:geom}(2).
+\end{enumerate}
+\end{theorem}
+
+Theorem~\ref{thm:C} of the introduction is contained in Theorem~\ref{thm:grunwald}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:grunwald}]
+We establish the local specialization congruences at $S$, combine them with global invariable-generation primes via the Chinese Remainder Theorem and Minkowski's bound, and then control every prime dividing the global discriminant.
+
+\emph{Step~1: Local specialization congruences at $S$.}
+For each $v \in S_{\mathrm{unr}}$, since $v \notin S_{\mathrm{bad}}(P)$, Lemma~\ref{lem:geom}(3)--(4) (with $k_0 = k$, or $\operatorname{Frob}_v(k_0/k) = \rho(C_v)$ in the non-regular setting) yields a residue $a_v \in \mathbb{F}_v^\times$ with $D(a_v) \not\equiv 0 \pmod v$ and $B_0(a_v) \not\equiv 0 \pmod v$ such that $P(a_v, X) \bmod v$ is separable of degree $n$ with Frobenius conjugacy class $C_v$ in $G$. By Hensel's lemma on the finite \'etale $\mathcal{O}_{k_v}$-cover $\mathcal{Y}^\circ_{\mathcal{O}_{k_v}} \to \mathcal{U}_{\mathcal{O}_{k_v}}$, any $t_0 \in \mathcal{O}_k$ satisfying $t_0 \equiv a_v \pmod v$ produces an unramified completion at $v$ with Frobenius class $C_v$, hence isomorphic to $L_v / k_v$.
+
+For each $v \in S_{\mathrm{ram}}$, the exclusion $v \notin S_{\mathrm{bad}}(P)$ implies $v \nmid |G| \cdot \operatorname{lc}(B_0) \cdot \operatorname{Disc}_T(B_0)$. In particular, $v \nmid e_v$ (as $e_v \mid |G|$), the normalization $\mathcal{Y} \to \mathbb{P}^1_{\mathcal{O}_{k_v}}$ has tame good reduction by Lemma~\ref{lem:geom}(3), and every finite branch point $b_v \in \{B_0(T) = 0\}(k_v)$ is $v$-integral ($b_v \in \mathcal{O}_{k_v}$) and distinct modulo $v$ from all other roots of $B_0$. By properness of $\mathcal{Y} \to \operatorname{Spec}(\mathcal{O}_{k_v})$, the assumed $k_v$-rational point $\tilde{b}_v \in Y(k_v)$ lying over $b_v$ extends uniquely to an integral section $\tilde{b}_v \in \mathcal{Y}(\mathcal{O}_{k_v})$.
+
+Choose a local uniformizer $z$ of the smooth $\mathcal{O}_{k_v}$-curve $\mathcal{Y}$ along $\tilde{b}_v$, so that $T - b_v = u_0(z)\, z^{e_v}$ for a power series $u_0(z) \in \mathcal{O}_{k_v}[[z]]$. Because $\mathcal{Y}_{\mathbb{F}_v} \to \mathbb{P}^1_{\mathbb{F}_v}$ has tame good reduction with the same ramification index $e_v$ at $\tilde{b}_v \bmod v$ over $b_v \bmod v$ (\cite[Expos\'e~XIII, Cor.~2.12]{Gro71}; \cite[Prop.~4.2]{Bec91}), the reduction $T - b_v \bmod v$ vanishes at $\tilde{b}_v \bmod v$ to exact order $e_v$. Therefore $c_v := u_0(0) \in \mathcal{O}_{k_v}^\times$ and $u_0(z) \in \mathcal{O}_{k_v}[[z]]^\times$. Since $v \nmid e_v$, Hensel's lemma extracts an $e_v$-th root of $u_0(z)/c_v$ in $\mathcal{O}_{k_v}[[z]]^\times$, normalizing the local morphism in formal coordinates to $T - b_v = c_v w^{e_v}$ (cf.~\cite[Prop.~4.2]{Bec91}).
+
+Because $Nv \equiv 1 \pmod{e_v}$, the prescribed totally tamely ramified cyclic extension takes the form $L_v = k_v\bigl((\pi_v u_v)^{1/e_v}\bigr)$ for a uniformizer $\pi_v$ of $k_v$ and a unit $u_v \in \mathcal{O}_{k_v}^\times$. Pick any representative $\tilde{a}_v \in \mathcal{O}_k$ of $b_v + c_v \pi_v u_v \pmod{v^2}$. Then for every $t_0 \in \mathcal{O}_k$ satisfying $t_0 \equiv \tilde{a}_v \pmod{v^2}$, we have $(t_0 - b_v)/(c_v \pi_v u_v) \equiv 1 \pmod v$, which is an $e_v$-th power in $\mathcal{O}_{k_v}^\times$ by Hensel's lemma. By $G$-transitivity on fibers, the local fiber of $\mathcal{Y}$ at $T = t_0$ splits over $k_v$ into copies of $k_v\bigl((\pi_v u_v)^{1/e_v}\bigr) = L_v$.
+
+\emph{Step~2: Auxiliary global-generation primes and Minkowski specialization.}
+Define the local modulus
+\[
+\mathfrak{m}_S \;:=\; \Bigl(\prod_{v \in S_{\mathrm{unr}}} v\Bigr) \cdot \Bigl(\prod_{v \in S_{\mathrm{ram}}} v^2\Bigr),
+\]
+which has norm $N\mathfrak{m}_S = Q_S Q_{\mathrm{ram}}$. Exactly as in the proof of Theorem~\ref{thm:hit-prime} (in the $k$-regular regime $k_0 = k$), apply Lemma~\ref{lem:cheb} with excluded set $\mathcal{S}_1 := \{\mathfrak{p} : \mathfrak{p} \mid |G| \cdot \Delta_{\mathrm{bad}}(P)\} \cup S$ (adding at most $\log Q_S$ to $L(\mathcal{S}_1)$) and threshold $B := B_{\mathrm{Weil}}(G, n, m)$ to obtain $r = r_{\mathrm{inv}}(G)$ distinct primes $\mathfrak{p}_1, \dots, \mathfrak{p}_r \notin S_{\mathrm{bad}}(P) \cup S$ realizing an invariable generating set $C_1, \dots, C_r$ of $G$, each satisfying
+\[
+N\mathfrak{p}_i \;\le\; X_S^{\mathrm{reg}} \;:=\; C_0^{\mathrm{reg}}(G, n, m, d) \cdot \bigl(\log Q_S + h + (\log|D_k| + 2)^2\bigr),
+\]
+together with residues $a_i \in \mathbb{F}_{\mathfrak{p}_i}^\times$ such that $D(a_i), B_0(a_i) \not\equiv 0 \pmod{\mathfrak{p}_i}$. Putting $\mathfrak{m} := \mathfrak{m}_S \cdot \mathfrak{p}_1 \cdots \mathfrak{p}_r$, we have $N\mathfrak{m} \le Q_S Q_{\mathrm{ram}}\, (X_S^{\mathrm{reg}})^r$. By the Chinese Remainder Theorem and Lemma~\ref{lem:minkowski}, there exists $t_0 \in \mathcal{O}_k$ meeting all congruences at $S$ and $\mathfrak{p}_1, \dots, \mathfrak{p}_r$ with
+\begin{equation}\label{eq:gw-t0-size}
+\|t_0\|_\infty \;\le\; \frac{d}{2} \left(\frac{2}{\pi}\right)^{r_2} |D_k|^{1/2} (N\mathfrak{m})^{1/d}.
+\end{equation}
+As in Theorem~\ref{thm:hit-int}, the congruences $D(t_0) \equiv D(a_1) \not\equiv 0 \pmod{\mathfrak{p}_1}$ and $B_0(t_0) \equiv B_0(a_1) \not\equiv 0 \pmod{\mathfrak{p}_1}$ ensure $D(t_0) \neq 0$, $B_0(t_0) \neq 0$, and $\operatorname{Gal}(L_{t_0}/k) \cong G$, while Step~1 ensures local completion $L_v / k_v$ at every $v \in S$.
+
+\emph{Step~3: Sharp branch-polynomial discriminant bound.}
+Let $\mathfrak{q}$ be any prime ideal of $\mathcal{O}_k$ ramifying in $L / k$. We claim that $\mathfrak{q}$ divides $|G| \cdot \Delta_{\mathrm{bad}}(P) \cdot B_0(t_0)$. Indeed, if $\mathfrak{q} \nmid |G| \cdot \Delta_{\mathrm{bad}}(P)$ and $\mathfrak{q} \nmid B_0(t_0)$, then Lemma~\ref{lem:geom}(3) shows that $\mathcal{Y}^\circ \to \mathcal{U}$ is finite \'etale over $\mathcal{O}_{k_{\mathfrak{q}}}$ and $t_0 \in \mathcal{U}(\mathcal{O}_{k_{\mathfrak{q}}})$ (since $B_0(t_0) \in \mathcal{O}_{k_{\mathfrak{q}}}^\times$), whence the fiber $L$ over $t_0$ is unramified at $\mathfrak{q}$.
+
+For every good prime $\mathfrak{q} \mid B_0(t_0)$ with $\mathfrak{q} \nmid |G| \cdot \Delta_{\mathrm{bad}}(P)$, the model $\mathcal{Y} \to \mathbb{P}^1_{\mathcal{O}_{k_{\mathfrak{q}}}}$ has tame good reduction with finite \'etale branch divisor $\{B_0(T) = 0\} \cup \{\infty\}$ (as $\mathfrak{q} \nmid \operatorname{lc}(B_0)\operatorname{Disc}_T(B_0)$). Hence the residue $t_0 \bmod \mathfrak{q}$ meets at most one root $\beta$ of $B_0(T) \bmod \mathfrak{q}$. By Beckmann's inertia theorem~\cite[Thm.~1.2]{Bec91}, if $f$ is unramified over $\beta$ then $L/k$ is unramified at $\mathfrak{q}$, and otherwise the inertia group of $L/k$ at $\mathfrak{q}$ is tame and cyclic of order $e_{\mathfrak{q}}$ dividing $\operatorname{ord}(\tau_\beta) \le e_{\max}$. Consequently,
+\[
+v_{\mathfrak{q}}(\mathfrak{d}_{L/k}) \;=\; |G|\!\left(1 - \frac{1}{e_{\mathfrak{q}}}\right) \;\le\; |G|\!\left(1 - \frac{1}{e_{\max}}\right).
+\]
+For the bad primes $\mathfrak{q} \mid |G| \cdot \Delta_{\mathrm{bad}}(P)$, Serre's discriminant bound~\cite[Prop.~5]{Ser81} yields
+\[
+\sum_{\mathfrak{q} \mid |G|\Delta_{\mathrm{bad}}(P)} v_{\mathfrak{q}}(\mathfrak{d}_{L/k}) \log N\mathfrak{q} \;\le\; |G|\log|N_{k/\mathbb{Q}}(\Delta_{\mathrm{bad}}(P))| + 2 d |G| \log |G|.
+\]
+Combining the bad and good contributions gives
+\begin{equation}\label{eq:gw-rel-disc}
+N_{k/\mathbb{Q}}(\mathfrak{d}_{L/k}) \;\le\; |G|^{2d|G|} \cdot |N_{k/\mathbb{Q}}(\Delta_{\mathrm{bad}}(P))|^{|G|} \cdot |N_{k/\mathbb{Q}}(B_0(t_0))|^{|G|(1 - 1/e_{\max})}.
+\end{equation}
+
+By Lemma~\ref{lem:geom}(1), every coefficient $\beta$ of $B_0(T)$ satisfies $\log \|\beta\|_\infty \ll nm\bigl(h + \log(2nm)\bigr)$, and $\deg_T B_0 = b$, so for each embedding $\sigma : k \hookrightarrow \mathbb{C}$,
+\[
+|\sigma(B_0(t_0))| \;\le\; (b + 1) \max_\beta \|\beta\|_\infty \cdot \max(1, \|t_0\|_\infty)^b.
+\]
+Since $N\mathfrak{m} \ge N\mathfrak{p}_1 > B_{\mathrm{Weil}}(G, n, m) > 32 > 16$ and $|D_k| \ge 1$, the elementary minimum $\min_{x > 0} \frac{x}{2}\,16^{1/x} = e\log 4 > 3.7 > 1$ implies $\frac{d}{2}|D_k|^{1/2}(N\mathfrak{m})^{1/d} \ge 1$, so~\eqref{eq:gw-t0-size} yields $\max(1, \|t_0\|_\infty) \le \frac{d}{2}|D_k|^{1/2}(N\mathfrak{m})^{1/d}$. Multiplying over all $d$ embeddings gives
+\[
+|N_{k/\mathbb{Q}}(B_0(t_0))| \;\le\; (b + 1)^d \Bigl(\max_\beta \|\beta\|_\infty\Bigr)^d \cdot \left(\frac{d}{2}\right)^{d b} |D_k|^{d b / 2} \cdot (N\mathfrak{m})^b.
+\]
+Raising this estimate to the power $|G|(1 - 1/e_{\max})$, substituting into~\eqref{eq:gw-rel-disc} together with $|D_L| = |D_k|^{|G|} N_{k/\mathbb{Q}}(\mathfrak{d}_{L/k})$ and~\eqref{eq:delta-bad-norm}, and inserting $N\mathfrak{m} \le Q_S Q_{\mathrm{ram}}(X_S^{\mathrm{reg}})^r$ establishes part~(1).
+
+\emph{Proof of part~(2).}
+Suppose $f : Y \to \mathbb{P}^1_k$ has geometric branch locus contained in $\{0, 1, \infty\}$. At every good prime $\mathfrak{q} \nmid |G| \cdot \Delta_{\mathrm{bad}}(P)$, the vertical prime $(\mathfrak{q})$ is unramified in the function field $k(Y)$ (as $\mathfrak{q} \nmid \operatorname{lc}(D)$) and $\{0, 1, \infty\}$ is automatically finite \'etale over $\mathcal{O}_{k_{\mathfrak{q}}}$ (since $1 - 0 = 1 \in \mathcal{O}_k^\times$). By Zariski--Nagata purity of the branch locus on $\mathbb{P}^1_{\mathcal{O}_{k_{\mathfrak{q}}}} \setminus \{0, 1, \infty\}$, the smooth proper normalization $\mathcal{Y} \to \mathbb{P}^1_{\mathcal{O}_{k_{\mathfrak{q}}}}$ associated with $k(Y)/k(T)$ is finite \'etale outside $\{0, 1, \infty\}$ regardless of any apparent singularities of the polynomial presentation $P$.
+
+Thus a good prime $\mathfrak{q} \nmid |G| \cdot \Delta_{\mathrm{bad}}(P)$ can ramify in $L/k$ only if $\mathfrak{q} \mid t_0$ (where Beckmann's inertia theorem~\cite[Thm.~1.2]{Bec91} gives $v_{\mathfrak{q}}(\mathfrak{d}_{L/k}) \le |G|(1 - 1/e(0))$) or $\mathfrak{q} \mid (t_0 - 1)$ (giving $v_{\mathfrak{q}}(\mathfrak{d}_{L/k}) \le |G|(1 - 1/e(1))$), and $(t_0) + (t_0 - 1) = \mathcal{O}_k$. Since $D(t_0) \neq 0$, we have $t_0 \neq 0$ whenever $e(0) \ge 2$ and $t_0 \neq 1$ whenever $e(1) \ge 2$ (while any factor with $e(j) = 1$ carries exponent $1 - 1/e(j) = 0$ and is omitted). Hence the good-prime contribution is bounded by
+\[
+|N_{k/\mathbb{Q}}(t_0)|^{|G|(1 - 1/e(0))}\, |N_{k/\mathbb{Q}}(t_0 - 1)|^{|G|(1 - 1/e(1))} \;\ll_{Y, k}\; (N\mathfrak{m})^{|G|(2 - 1/e(0) - 1/e(1))},
+\]
+yielding~\eqref{eq:gw-belyi}.
+
+\emph{Proof of part~(3).}
+For prime-element realizations, the condition $b_v \not\equiv 0 \pmod v$ for every $v \in S_{\mathrm{ram}}$ ensures $(\tilde{a}_v, v) = (1)$ (since $\tilde{a}_v \equiv b_v \pmod v$), while $(a_v, v) = (1)$ already holds for every $v \in S_{\mathrm{unr}}$. Replacing the Minkowski lift $t_0$ in Step~2 by the prime element $\pi \in \mathcal{O}_k$ of Theorem~\ref{thm:hit-prime} with congruence modulus $\mathfrak{m}_S$ (so $N\mathfrak{m}_S = Q_S Q_{\mathrm{ram}}$) therefore realizes the same local data at $S$.
+
+Finally, for non-regular covers ($k_0 \supsetneq k$), every argument in Lemma~\ref{lem:geom}(4) and Step~1 carries over unchanged under the Frobenius compatibility condition $\operatorname{Frob}_v(k_0/k) = \rho(C_v)$ ($v \in S_{\mathrm{unr}}$) and complete splitting of $k_0$ at $v \in S_{\mathrm{ram}}$ (so $\mathcal{Y}_{\mathcal{O}_{k_v}}$ decomposes into $[k_0 : k]$ connected components permuted transitively by $G$ over $k_v$, ensuring that every component carries a $k_v$-rational lift of $b_v$ and yields the same local fiber $L_v$), upon replacing $X_S^{\mathrm{reg}}$ in Step~2 by $X_S^{\mathrm{nonreg}} := C_0(G, n, m, d)\bigl(\log Q_S + (h + \log|D_k| + 2)^2\bigr)$. When $G^{\mathrm{geom}} = \{1\}$, the finite branch locus is empty, $e_{\max} = 1$, $S_{\mathrm{ram}} = \emptyset$, and the constant-field argument of Theorems~\ref{thm:hit-int} and~\ref{thm:hit-prime} yields $t_0$ or $\pi$ with $D \neq 0$ and $L = k_0$ directly, with $|D_L| = |D_{k_0}|$ controlled by Lemma~\ref{lem:geom}(2).
+\end{proof}
+
+\section{Discussion}\label{sec:discussion}
+
+We record three natural open directions suggested by Theorems~\ref{thm:A}--\ref{thm:C}.
+
+First, for $\mathbb{Q}$-regular covers and arbitrary covers with non-abelian finite simple group, Theorem~\ref{thm:A} yields a rational prime $p \ll_{G,n,m} (\log H)^{2 r_{\mathrm{inv}}(G)}(\log\log H)^2$---fourth power for every non-abelian simple group and $\mathbb{Q}$-regular $S_n$ ($n \neq 6$), and sixth power for $\mathbb{Q}$-regular $S_6$ (in general non-regular cases the exponent is $4 r_{\mathrm{inv}}(G)$). Here $2 r_{\mathrm{inv}}(G)$ comes from the ERH bound $p \ll M^2(\log M)^2$ in arithmetic progressions (cf.~\cite{BaSo96}) applied to $M = p_1 \cdots p_r \ll (\log H)^r$; heuristics $p \ll M(\log M)^2$ suggest half the exponent.
+
+\begin{conjecture}\label{conj:prime-hit}
+For every finite group $G$ and every $\mathbb{Q}$-regular polynomial $P(T, X) \in \mathbb{Z}[T, X]$ of degrees $(n, m)$, height $H$, and Galois group $G$, there exists a rational prime $p$ with $\operatorname{Gal}(P(p, X)/\mathbb{Q}) \cong G$ and
+\[
+p \;\ll_{G,n,m,\varepsilon}\; (\log H)^{r_{\mathrm{inv}}(G) + \varepsilon}
+\]
+for every $\varepsilon > 0$. In particular, $p \ll_{G,n,m,\varepsilon} (\log H)^{2+\varepsilon}$ for every non-abelian finite simple group $G$, every $A_n$ ($n \ge 5$), and every $S_n$ ($n \neq 6$).
+\end{conjecture}
+
+Second, the polynomial-in-$(Q_S Q_{\mathrm{ram}})$ discriminant bound of Theorem~\ref{thm:C} relies on specializing a single $k$-regular cover $Y \to \mathbb{P}^1_k$, which can introduce extra tame ramification at good primes dividing $B_0(t_0)$ (whenever the valuation of $B_0(t_0)$ is not divisible by the branch inertia order) and restricts $S_{\mathrm{ram}}$ to admissible totally tamely ramified local data matching $k_v$-rational branch points. By contrast, for cyclically nonsplit and iterated split solvable groups (including $S_3, A_4, S_4$ over every number field), the cohomological lifting method of~\cite{Goe26} yields near-minimal discriminants $|D_L| \le C\,\Delta_{\min}(k,\psi)(|D_k|Q_S)^\varepsilon$ with a bounded number of extra ramified primes and arbitrary wild local data. Combining regular covers with quantitative forms of the Hilbert--Grunwald classification of K\"onig and Neftin~\cite{KN23} and the nonsolvable descent results of Boughattas and Neftin~\cite{BN26} raises the problem of lowering the discriminant exponent in Theorem~\ref{thm:C} and handling wild primes in $S$ explicitly (extending~\cite{Jas26} quantitatively).
+
+Third, in Theorem~\ref{thm:B}(1) over $\mathbb{Q}$, $C_1^{\mathrm{reg}}(G,n,m,1)$ is polynomial in $(|G|, n, m)$ for any fixed $r_{\mathrm{inv}}(G)$ (e.g.\ simple, $A_n$, $S_n$) because $B_{\mathrm{Weil}}(G,n,m) \ll |G^{\mathrm{geom}}|^2 n^2 m^2$. For low-genus covers ($g_Y \ll nm$), $B_{\mathrm{Weil}}$ drops sharply in $|G|$, suggesting uniform bounds as $|G| \to \infty$ alongside the Malle-conjecture counts of~\cite{Deb17,Mot23}.
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, steered by the author in a continuous critical dialogue, variously with Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every result and claim in this paper and assumes full responsibility for its correctness.
+
+\appendix
+
+\section{Elementary invariable generation of \texorpdfstring{$S_n$}{Sn} and \texorpdfstring{$A_n$}{An}}\label{app:rinv}
+
+This appendix records self-contained, elementary proofs of the invariable generation bounds $r_{\mathrm{inv}}(S_n) \le 3$ and $r_{\mathrm{inv}}(A_n) \le 3$ (Proposition~\ref{prop:rinv}(3)--(4)), avoiding the Classification of Finite Simple Groups. Throughout, permutations act on $\{1, \dots, n\}$ on the left (composing right-to-left as functions).
+
+\begin{proof}[Elementary proof of $r_{\mathrm{inv}}(S_n) \le 3$ and $r_{\mathrm{inv}}(S_n) = 2$ for $n \in \{3, 4\}$ and odd primes $n = p$]
+The cases $n \le 2$ are immediate. For $n = 3$, take $C_1 = \{3\text{-cycles}\}$ and $C_2 = \{\text{transpositions}\}$. For $n = 4$, take $C_1 = \{4\text{-cycles}\}$ and $C_2 = \{3\text{-cycles}\}$: any subgroup $H \le S_4$ meeting both classes has order divisible by $12$, and the unique subgroup $A_4$ of order $12$ contains no $4$-cycle, so $H = S_4$. For an odd prime $n = p$, take $C_1 = \{p\text{-cycles}\}$ and $C_2 = \{\text{transpositions}\}$: any $H = \langle g_1, g_2 \rangle$ with $g_i \in C_i$ is transitive of prime degree $p$, hence primitive, and Jordan's transposition theorem~\cite{Jor71} forces $H = S_p$.
+
+For arbitrary $n \ge 3$, take $C_1 = \{n\text{-cycles}\}$, $C_2 = \{(n - 1)\text{-cycles}\}$, and $C_3 = \{\text{transpositions}\}$. For any $(g_1, g_2, g_3) \in C_1 \times C_2 \times C_3$, the subgroup $H := \langle g_1, g_2, g_3 \rangle$ is transitive (via $g_1$), and the point stabilizer $H_{x_0}$ of the unique fixed point $x_0$ of $g_2$ acts transitively on $\{1, \dots, n\} \setminus \{x_0\}$ (via $g_2$); hence $H$ is $2$-transitive, and therefore primitive. Define an equivalence relation on $\{1, \dots, n\}$ by taking the connected components of the graph with edges $\{a, b\}$ for all transpositions $(a\,b) \in H$. This partition is $H$-invariant and contains a block of size at least $2$ (from $g_3$). By primitivity there is only one block, so the transposition graph is connected and $H = S_n$.
+\end{proof}
+
+\begin{proof}[Elementary CFSG-free proof of $r_{\mathrm{inv}}(A_n) \le 3$ and $r_{\mathrm{inv}}(A_4) = 2$]
+The cases $n \le 3$ are trivial. For $n = 4$, take $C_1$ to be either of the two $A_4$-conjugacy classes of $3$-cycles and $C_2 = \{(2,2)\text{-elements}\}$: any subgroup meeting both classes has order divisible by $6$, whereas $A_4$ has no subgroup of order $6$, so $H = A_4$.
+
+Assume now that $n \ge 5$. We first recall the elementary proof of Jordan's $3$-cycle theorem~\cite{Jor71}: if $H \le A_n$ is primitive and contains a $3$-cycle, then $H = A_n$. Indeed, choose a subset $\Delta \subset \{1, \dots, n\}$ of maximal cardinality ($|\Delta| \ge 3$) such that $A_\Delta \le H$. If $h(\Delta) \cap \Delta \neq \emptyset$ for some $h \in H$, then either $|h(\Delta) \cap \Delta| \ge 2$---in which case $\langle A_\Delta, A_{h(\Delta)} \rangle = A_{\Delta \cup h(\Delta)}$, forcing $h(\Delta) = \Delta$ by maximality---or $h(\Delta) \cap \Delta = \{z\}$. In the latter case, pick distinct $x, y, z \in \Delta$ and distinct $z, u, v \in h(\Delta)$, so that $\alpha := (x\,y\,z) \in A_\Delta$ and $\beta := (z\,u\,v) \in A_{h(\Delta)}$ lie in $H$. Their conjugates $\alpha\beta\alpha^{-1} = (x\,u\,v)$ and $\alpha^{-1}\beta\alpha = (y\,u\,v)$ lie in $H$, and therefore
+\[
+(x\,u\,v)(y\,u\,v)^{-1} \;=\; (x\,u\,v)(y\,v\,u) \;=\; (x\,u\,y) \;\in\; H
+\]
+(as $x \mapsto u \mapsto y \mapsto x$, while $v$ and $z$ are fixed). Because $(x\,u\,y)$ is a $3$-cycle overlapping $\Delta$ in $\{x, y\}$, we obtain $A_{\Delta \cup \{u\}} \le H$, contradicting the maximality of $|\Delta|$. Thus the translates $\{h(\Delta)\}_{h \in H}$ form an $H$-invariant block system with $|\Delta| \ge 3$; primitivity forces $\Delta = \{1, \dots, n\}$, whence $H = A_n$.
+
+We now choose three conjugacy classes $C_1, C_2, C_3 \in \mathrm{Cl}(A_n)$ according to the parity of $n$:
+\begin{itemize}
+\item \emph{Odd $n \ge 5$.} Take $C_1$ to be an $A_n$-conjugacy class of $n$-cycles, $C_2$ to be an $A_n$-conjugacy class of $(n - 2)$-cycles (both even since $n$ and $n - 2$ are odd), and $C_3 = \{3\text{-cycles}\}$. For any $g_i \in C_i$, $H = \langle g_1, g_2, g_3 \rangle$ is transitive (via $g_1$). Suppose $H$ preserved a nontrivial block system of $t$ blocks of size $b$ ($t b = n$, $b \ge 3$, $t \ge 3$). Let $x$ be one of the two fixed points of $g_2$, lying in a block $B$. Then $g_2(B) = B$ (since $x \in B \cap g_2(B)$), and because $|B| = b \ge 3 > 2$, $B$ must contain a point of the $(n - 2)$-cycle of $g_2$, hence must contain the entire $(n - 2)$-cycle. This is impossible because $b \le n/3 < n - 2$ for all $n \ge 5$. Thus $H$ is primitive, and Jordan's $3$-cycle theorem gives $H = A_n$.
+\item \emph{Even $n \ge 6$.} Take $C_1$ to be an $A_n$-conjugacy class of $(n - 1)$-cycles (even since $n - 1$ is odd), $C_2$ to be the $A_n$-conjugacy class of cycle type $(n - 2, 2)$ (even since $(-1)^{(n - 3) + 1} = +1$), and $C_3 = \{3\text{-cycles}\}$. For any $g_i \in C_i$, $g_1$ has orbits of sizes $n - 1$ and $1$ (fixing some $x_0$), while $g_2$ has no fixed points, so $g_2(x_0) \neq x_0$ lies in the $(n - 1)$-orbit of $g_1$; hence $H = \langle g_1, g_2, g_3 \rangle$ is transitive. Since $H_{x_0} \ni g_1$ is transitive on $\{1, \dots, n\} \setminus \{x_0\}$, $H$ is $2$-transitive, hence primitive, and Jordan's $3$-cycle theorem gives $H = A_n$. \qedhere
+\end{itemize}
+\end{proof}
+
+\begin{thebibliography}{CDHNV25}
+\setlength{\itemsep}{0pt plus 1pt}
+\setlength{\parskip}{0pt}
+
+\bibitem[Alp26]{Alp26} L.~Alp\"oge and an anonymous collaborator, \texttt{statements\_only.tar.gz}: Lean~4 statements of 41 results, among them \texttt{ExtendedRiemannHypothesis.lean} (statements only; the proofs are not yet public), posted December~7, 2026 (SHA-256 \texttt{8320c39d...48636796}), \url{https://alpo.ge/statements_only.tar.gz}
+
+\bibitem[Bac90]{Bac90} E.~Bach, \emph{Explicit bounds for primality testing and related problems}, Math.\ Comp.\ \textbf{55} (1990), no.~191, 355--380.
+
+\bibitem[BaSo96]{BaSo96} E.~Bach and J.~Sorenson, \emph{Explicit bounds for primes in residue classes}, Math.\ Comp.\ \textbf{65} (1996), no.~216, 1717--1735.
+
+\bibitem[Bec91]{Bec91} S.~Beckmann, \emph{On extensions of number fields obtained by specializing branched coverings}, J.~Reine Angew.\ Math.\ \textbf{419} (1991), 27--54.
+
+\bibitem[BN26]{BN26} E.~Boughattas and D.~Neftin, \emph{The Grunwald problem and homogeneous spaces with non-solvable stabilisers}, Ann.\ Inst.\ Fourier (Grenoble) (2026), doi:10.5802/aif.3784; arXiv:2404.09874.
+
+\bibitem[CDHNV25]{CDHNV25} R.~Cluckers, P.~D\`ebes, Y.~I.~Hendel, K.~H.~Nguyen and F.~Vermeulen, \emph{Improvements on dimension growth results and effective Hilbert's irreducibility theorem}, Forum Math.\ Sigma \textbf{13} (2025), Paper No.~e153, 39~pp.
+
+\bibitem[Coh81]{Coh81} S.~D.~Cohen, \emph{The distribution of Galois groups and Hilbert's irreducibility theorem}, Proc.\ London Math.\ Soc.\ (3) \textbf{43} (1981), no.~2, 227--250.
+
+\bibitem[Deb16]{Deb16} P.~D\`ebes, \emph{Reduction and specialization of polynomials}, Acta Arith.\ \textbf{172} (2016), no.~2, 175--197.
+
+\bibitem[Deb17]{Deb17} P.~D\`ebes, \emph{On the Malle conjecture and the self-twisted cover}, Israel J.\ Math.\ \textbf{218} (2017), no.~1, 101--131.
+
+\bibitem[DG12]{DG12} P.~D\`ebes and N.~Ghazi, \emph{Galois covers and the Hilbert--Grunwald property}, Ann.\ Inst.\ Fourier (Grenoble) \textbf{62} (2012), no.~3, 989--1013.
+
+\bibitem[DW08]{DW08} P.~D\`ebes and Y.~Walkowiak, \emph{Bounds for Hilbert's irreducibility theorem}, Pure Appl.\ Math.\ Q.\ \textbf{4} (2008), no.~4, 1059--1083.
+
+\bibitem[Goe26]{Goe26} D.~Goel, \emph{The Grunwald problem has near-minimal solutions for a large class of solvable groups}, companion preprint (2026).
+
+\bibitem[Gro71]{Gro71} A.~Grothendieck, \emph{Rev\^etements \'etales et groupe fondamental (SGA~1)}, Lecture Notes in Math.\ \textbf{224}, Springer, Berlin, 1971.
+
+\bibitem[GM12a]{GM12a} R.~M.~Guralnick and G.~Malle, \emph{Simple groups admit Beauville structures}, J.~Lond.\ Math.\ Soc.\ (2) \textbf{85} (2012), no.~3, 694--721.
+
+\bibitem[GM12b]{GM12b} R.~M.~Guralnick and G.~Malle, \emph{Products of conjugacy classes and fixed point spaces}, J.~Amer.\ Math.\ Soc.\ \textbf{25} (2012), no.~1, 77--121.
+
+\bibitem[IK04]{IK04} H.~Iwaniec and E.~Kowalski, \emph{Analytic Number Theory}, Amer.\ Math.\ Soc.\ Colloq.\ Publ.\ \textbf{53}, Amer.\ Math.\ Soc., Providence, RI, 2004.
+
+\bibitem[Jas26]{Jas26} M.~Jaswal, \emph{The Grunwald problem for $A_6$ over the rationals}, Hexagon 2612.00847 (2026), \url{https://hexagonmath.org/2612.00847}
+
+\bibitem[Jor71]{Jor71} C.~Jordan, \emph{Th\'eor\`emes sur les groupes primitifs}, J.~Math.\ Pures Appl.\ (2) \textbf{16} (1871), 383--408.
+
+\bibitem[Jor72]{Jor72} C.~Jordan, \emph{Recherches sur les substitutions}, J.~Math.\ Pures Appl.\ (2) \textbf{17} (1872), 351--367.
+
+\bibitem[KLS11]{KLS11} W.~M.~Kantor, A.~Lubotzky and A.~Shalev, \emph{Invariable generation and the Chebotarev invariant of a finite group}, J.~Algebra \textbf{348} (2011), no.~1, 302--314.
+
+\bibitem[KLN19]{KLN19} J.~K\"onig, F.~Legrand and D.~Neftin, \emph{On the local behaviour of specializations of function field extensions}, Int.\ Math.\ Res.\ Not.\ IMRN \textbf{2019}, no.~9, 2951--2980.
+
+\bibitem[KN23]{KN23} J.~K\"onig and D.~Neftin, \emph{The Hilbert--Grunwald specialization property over number fields}, Israel J.\ Math.\ \textbf{257} (2023), no.~2, 433--463.
+
+\bibitem[LO77]{LO77} J.~C.~Lagarias and A.~M.~Odlyzko, \emph{Effective versions of the Chebotarev density theorem}, in: Algebraic Number Fields: $L$-functions and Galois Properties (Proc.\ Sympos., Univ.\ Durham, 1975), Academic Press, London, 1977, 409--464.
+
+\bibitem[MM18]{MM18} G.~Malle and B.~H.~Matzat, \emph{Inverse Galois Theory}, 2nd ed., Springer Monogr.\ Math., Springer, Berlin, 2018.
+
+\bibitem[Mot23]{Mot23} F.~Motte, \emph{Hilbert irreducibility, the Malle conjecture and the Grunwald problem}, Ann.\ Inst.\ Fourier (Grenoble) \textbf{73} (2023), no.~5, 2099--2134.
+
+\bibitem[PS24]{PS24} M.~Paredes and R.~Sasyk, \emph{Effective Hilbert's irreducibility theorem for global fields}, Israel J.\ Math.\ \textbf{261} (2024), no.~2, 851--877.
+
+\bibitem[SZ95]{SZ95} A.~Schinzel and U.~Zannier, \emph{The least admissible value of the parameter in Hilbert's irreducibility theorem}, Acta Arith.\ \textbf{69} (1995), no.~3, 293--302.
+
+\bibitem[Ser81]{Ser81} J.-P.~Serre, \emph{Quelques applications du th\'eor\`eme de densit\'e de Chebotarev}, Publ.\ Math.\ Inst.\ Hautes \'Etudes Sci.\ \textbf{54} (1981), 123--201.
+
+\bibitem[Tra19]{Tra19} G.~Tracey, \emph{Invariable generation of permutation and linear groups}, J.~Algebra \textbf{524} (2019), 250--289.
+
+\bibitem[Wei48]{Wei48} A.~Weil, \emph{Sur les courbes alg\'ebriques et les vari\'et\'es qui s'en d\'eduisent}, Actualit\'es Sci.\ Ind.\ \textbf{1041}, Hermann, Paris, 1948.
+
+\end{thebibliography}
+
+\end{document}
