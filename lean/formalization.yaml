@@ -1,0 +1,409 @@
+version: v0.4
+project:
+  name: >-
+    Invariable Generation Rank, Ideal Coset Covering, Constant-Field Specialization, and Effective
+    Quadratic Hilbert Irreducibility
+  description: >-
+    A Lean 4.35.0 formalization of twenty-seven unconditional group-theoretic, number-theoretic,
+    lattice-covering, Galois-specialization, and quadratic Hilbert irreducibility theorems from
+    "Hilbert's irreducibility theorem holds at small primes with prescribed local behavior" (Dave
+    Goel, v1.08, 24 pp.), plus an isolated UNREFEREED ERH/Chebotarev companion. The standalone
+    Mathlib-only Palomar challenge (lean/RegistryChallenge.lean, 247 lines, 27 deliberate
+    statement-side sorry placeholders) compares twenty-seven 100% unconditional theorems with exact
+    definition matching strictly on Lean's three standard axioms (propext, Classical.choice,
+    Quot.sound): (1) Definition 3.1 and Proposition 3.2(1)-(2) (HilbertPrime.forces_iff,
+    derangement_count, missing_class, class_rank_bound, rank_attained, rank_zero_iff, rank_one_iff,
+    chief_lift, solvable_rank: forcing equivalence, Burnside derangement count, universal
+    class-number bound, rank 0/1 characterizations, minimal abelian normal subgroup lift, and
+    solvable rank <= Omega(|G|)); (2) Proposition 3.2(3) and Appendix A (symmetric_forcing,
+    symmetric_rank_three, prime_symmetric_rank, prime_symmetric_rank_exact: elementary S_n forcing
+    giving invRank(S_n) <= 3 for n >= 3 and exact invRank(S_p) = 2 for odd primes p); (3) Lemma 4.2
+    (centered_crt, round_basis, ideal_coset_cover: centered CRT over Z, real-basis rounding
+    covering radius, and number-field fractional ideal coset covering in the mixed embedding);
+    (4) Theorem 5.1, Remark 5.2, and Theorem B (small_good_primes, constant_specialization,
+    small_nonroot, small_constant_specialization, constant_cover_galois, rational_forcing,
+    affine_generic_group, quadratic_hilbert: Chebyshev small good primes, bounded integer
+    constant-field and monic constant-cover Galois specializations, abstract rational forcing, and
+    complete effective integral Hilbert irreducibility for X^2 - (aT + b) over Q in any residue
+    class mod M with explicit bound 2|t| <= M*(64^4 + 8*ceil(log(|a|M)) + 40)); and (5) qualitative
+    Theorem 5.3 / Theorem A over Q (forcing_progression, primes_forcing, quadratic_prime_hilbert:
+    reduced-progression forcing via Dirichlet's theorem and prime Galois preservation for
+    X^2 - (aT + b)). A separate isolated companion (lean/Companion.lean, lean/Companion/ERH.lean,
+    lean/Companion/Chebotarev.lean, never imported by HilbertPrime.lean, RegistryChallenge.lean, or
+    RegistrySolution.lean) records explicit named Prop interfaces (zero Lean axioms) for the
+    UNREFEREED December 7, 2026 ERH input and analytic bad-set estimates and proves Proposition 2.2
+    analytic zero transfer (factor_zero_line), distinct Frobenius prime selection charging at most
+    r log X (select_frobenius), and conditional effective rational prime forcing
+    (effective_prime_forcing). Geometric residue-fiber class realization for general regular
+    covers, Lemma 4.1 (twisted Weil and bad-reduction bounds), successive-minima discriminant
+    constants in Lemma 4.2, the CFSG all-simple-group two-class theorem, quantitative number-field
+    Theorem A / Theorem 5.3, and Theorem C / Theorem 6.1 (effective Grunwald-Wang) are NOT
+    formalized in Lean.
+  authors:
+  - Dave Goel
+  license: Apache-2.0
+  responsible_maintainers:
+  - Dave Goel
+classification:
+  arxiv:
+  - math.NT
+  - math.GR
+  - math.AG
+  msc2020:
+  - 11R32
+  - 12E25
+  - 11R44
+  - 12F12
+  - 20B30
+sources:
+- title: "Hilbert's irreducibility theorem holds at small primes with prescribed local behavior"
+  authors:
+  - Dave Goel
+  id: 10.5281/zenodo.25066461
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25066461
+  relationship: formalizes
+- title: "The Distribution of Galois Groups and Hilbert's Irreducibility Theorem"
+  authors:
+  - S. D. Cohen
+  id: 10.1112/plms/s3-43.2.227
+  type: paper
+  location: https://doi.org/10.1112/plms/s3-43.2.227
+  relationship: background
+- title: "Quelques applications du theoreme de densite de Chebotarev"
+  authors:
+  - Jean-Pierre Serre
+  id: 10.1007/BF02698692
+  type: paper
+  location: https://doi.org/10.1007/BF02698692
+  relationship: background
+- title: "The least admissible value of the parameter in Hilbert's Irreducibility Theorem"
+  authors:
+  - Andrzej Schinzel
+  - Umberto Zannier
+  id: 10.4064/aa-69-3-293-302
+  type: paper
+  location: https://doi.org/10.4064/aa-69-3-293-302
+  relationship: background
+- title: "Bounds for Hilbert's Irreducibility Theorem"
+  authors:
+  - Pierre Debes
+  - Yann Walkowiak
+  id: 10.4310/PAMQ.2008.v4.n4.a4
+  type: paper
+  location: https://doi.org/10.4310/PAMQ.2008.v4.n4.a4
+  relationship: background
+- title: "Invariable generation and the Chebotarev invariant of a finite group"
+  authors:
+  - William M. Kantor
+  - Alexander Lubotzky
+  - Aner Shalev
+  id: 10.1016/j.jalgebra.2011.09.022
+  type: paper
+  location: https://doi.org/10.1016/j.jalgebra.2011.09.022
+  relationship: background
+- title: "Products of conjugacy classes and fixed point spaces"
+  authors:
+  - Robert M. Guralnick
+  - Gunter Malle
+  id: 10.1090/S0894-0347-2011-00709-1
+  type: paper
+  location: https://doi.org/10.1090/S0894-0347-2011-00709-1
+  relationship: background
+- title: "Invariable generation of permutation and linear groups"
+  authors:
+  - Gareth Tracey
+  id: 10.1016/j.jalgebra.2019.01.018
+  type: paper
+  location: https://doi.org/10.1016/j.jalgebra.2019.01.018
+  relationship: background
+- title: "Effective Hilbert's irreducibility theorem for global fields"
+  authors:
+  - Marcelo Paredes
+  - Roman Sasyk
+  id: 10.1007/s11856-023-2604-7
+  type: paper
+  location: https://doi.org/10.1007/s11856-023-2604-7
+  relationship: background
+status:
+  completeness: partial
+  scope: >-
+    Compares twenty-seven 100% unconditional theorems in lean/RegistryChallenge.lean (247 lines, 27
+    deliberate statement-side sorry placeholders) and lean/RegistrySolution.lean covering
+    Definition 3.1 and Proposition 3.2(1)-(2) (9 targets), Proposition 3.2(3) and Appendix A for
+    symmetric groups (4 targets), Lemma 4.2 centered CRT and fractional ideal coset covering (3
+    targets), Theorem 5.1 / Remark 5.2 / Theorem B rational prime selection, constant-field and
+    monic constant-cover Galois specialization, rational forcing, and complete regular quadratic
+    family X^2 - (aT + b) over Q (8 targets), and qualitative rational prime specialization for
+    Theorem 5.3 / Theorem A (3 targets), supported by 10 unconditional submodules under
+    lean/HilbertPrime/ plus root lean/HilbertPrime.lean and lean/RegistrySolution.lean (12
+    unconditional zero-sorry proof modules; plus 3 isolated conditional companion modules
+    lean/Companion.lean, lean/Companion/ERH.lean, and lean/Companion/Chebotarev.lean giving 15
+    zero-sorry proof modules across 17 .lean files total; zero errors, zero sorry in proof modules,
+    zero custom Lean axioms, zero native_decide). Isolated Companion modules (never imported by
+    HilbertPrime.lean, RegistryChallenge.lean, or RegistrySolution.lean) record explicit named Prop
+    interfaces ExtendedRH, PrimeProgressionBound, and ChebotarevAvoidance for the UNREFEREED
+    December 7, 2026 ERH input and analytic bad-set estimates and prove factor_zero_line,
+    select_frobenius, and effective_prime_forcing conditionally. Does NOT formalize geometric
+    residue-fiber class realization for general regular covers, Lemma 4.1 (twisted Weil and
+    bad-reduction bounds), successive-minima discriminant constant derivation in Lemma 4.2, the
+    CFSG all-simple-group two-class theorem, full quantitative number-field Theorem A / Theorem
+    5.3, or Theorem C / Theorem 6.1 (effective Grunwald-Wang).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    tool_setup: >-
+      Under the author's direction, an OpenAI Codex prover session authored the Lean 4.35.0 proof
+      library (lean/HilbertPrime/), isolated companion (lean/Companion/), and standalone challenge
+      and solution statements; a Google Gemini coordinating session integrated the unified pure
+      Apache-2.0 release wrapper, claim maps, audit scripts, and metadata; and an independent
+      verifier session (separate run, zero code authored) audits statements against the frozen
+      v1.08 manuscript and independently verifies the cold build, kernel axiom reports, kernel
+      replay, and comparator checks.
+fidelity:
+  divergences: >-
+    (1) Partial paper scope: geometric residue-fiber class realization for general regular covers
+    in Theorem B / Theorem 5.1, explicit twisted Weil and bad-reduction bounds (Lemma 4.1),
+    successive-minima discriminant constant derivation in Lemma 4.2, the CFSG all-simple-group
+    two-class theorem and alternating-group bounds in Proposition 3.2(3), quantitative number-field
+    Theorem A / Theorem 5.3, and effective Grunwald-Wang specialization (Theorem C / Theorem 6.1)
+    are NOT formalized in Lean.
+    (2) Scope of formalized specializations: quadratic_hilbert gives an explicit unconditional
+    effective integral specialization bound over Q for the regular family X^2 - (aT + b), while
+    quadratic_prime_hilbert and primes_forcing prove qualitative (arbitrarily large) prime
+    specializations unconditionally via Dirichlet's theorem; ideal_coset_cover uses the actual
+    Mathlib mixed-embedding fractional-ideal lattice basis without deriving the paper's specific
+    discriminant constant via successive minima.
+    (3) Isolated UNREFEREED companion (Companion.lean, Companion/ERH.lean,
+    Companion/Chebotarev.lean; never imported by Comparator or HilbertPrime.lean): records explicit
+    named Prop interfaces (zero Lean axioms) for the UNREFEREED December 7, 2026 ERH input and
+    analytic Chebotarev/ray-class estimates, and proves three conditional deductions.
+review:
+  status: agent-reviewed
+  reviewers:
+  - Google Gemini
+  notes: >-
+    Pending independent statement audit and cold verification receipts (cold build, PrintAxioms,
+    kernel replay, and sandboxed lake comparator).
+alignment:
+  namespace: HilbertPrime
+  statements:
+  - source: >-
+      Definition 3.1 (forcing equivalence): meeting a family of conjugacy classes forces a subgroup
+      to be full iff every tuple of representatives generates the whole group.
+    lean: HilbertPrime.forces_iff
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Unconditional pure-Mathlib theorem; proved in HilbertPrime.Invariable.
+  - source: >-
+      Proposition 3.2(1) (Burnside derangement count): a finite transitive action of degree d has
+      at least d - 1 fixed-point-free elements.
+    lean: HilbertPrime.derangement_count
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Unconditional pure-Mathlib theorem; proved in HilbertPrime.Invariable.
+  - source: >-
+      Proposition 3.2(1) (Jordan missing conjugacy class): every proper subgroup of a finite group
+      misses some nonidentity conjugacy class.
+    lean: HilbertPrime.missing_class
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Unconditional pure-Mathlib theorem; proved in HilbertPrime.Invariable.
+  - source: >-
+      Proposition 3.2(1) (universal class-number bound): invRank G <= |ConjClasses G| - 1 for every
+      finite group G.
+    lean: HilbertPrime.class_rank_bound
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Unconditional pure-Mathlib theorem; proved in HilbertPrime.Invariable.
+  - source: >-
+      Definition 3.1 (attainment of invariable generation rank): every finite group admits a
+      forcing tuple of length invRank G.
+    lean: HilbertPrime.rank_attained
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Unconditional pure-Mathlib theorem; proved in HilbertPrime.Rank.
+  - source: >-
+      Proposition 3.2(1) (rank zero characterization): invRank G = 0 iff G is trivial.
+    lean: HilbertPrime.rank_zero_iff
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Unconditional pure-Mathlib theorem; proved in HilbertPrime.Rank.
+  - source: >-
+      Proposition 3.2(1) (rank one characterization): invRank G = 1 iff G is nontrivial cyclic.
+    lean: HilbertPrime.rank_one_iff
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Unconditional pure-Mathlib theorem; proved in HilbertPrime.Rank.
+  - source: >-
+      Proposition 3.2(2) (minimal abelian normal subgroup lift): invRank G <= invRank(G/N) + 1 for
+      a minimal abelian normal subgroup N of a finite group G.
+    lean: HilbertPrime.chief_lift
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Unconditional pure-Mathlib theorem; proved in HilbertPrime.Rank.
+  - source: >-
+      Proposition 3.2(2) (solvable group bound): invRank G <= Omega(|G|) for every finite solvable
+      group G.
+    lean: HilbertPrime.solvable_rank
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Unconditional pure-Mathlib theorem; proved in HilbertPrime.Rank.
+  - source: >-
+      Proposition 3.2(3) and Appendix A (elementary S_n forcing): a full cycle, an (n-1)-cycle, and
+      a transposition generate S_n for n >= 3.
+    lean: HilbertPrime.symmetric_forcing
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Unconditional pure-Mathlib theorem; proved in HilbertPrime.Symmetric.
+  - source: >-
+      Proposition 3.2(3) and Appendix A (symmetric rank at most 3): invRank(S_{n+3}) <= 3.
+    lean: HilbertPrime.symmetric_rank_three
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Unconditional pure-Mathlib theorem; proved in HilbertPrime.Symmetric.
+  - source: >-
+      Proposition 3.2(3) and Appendix A (prime-degree symmetric rank upper bound): invRank(S_p) <= 2
+      for every prime p.
+    lean: HilbertPrime.prime_symmetric_rank
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Unconditional pure-Mathlib theorem; proved in HilbertPrime.Symmetric.
+  - source: >-
+      Proposition 3.2(3) and Appendix A (odd prime-degree symmetric rank exact): invRank(S_p) = 2
+      for every odd prime p.
+    lean: HilbertPrime.prime_symmetric_rank_exact
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Unconditional pure-Mathlib theorem; proved in HilbertPrime.Symmetric.
+  - source: >-
+      Theorem 5.1 and Remark 5.2 (rational prime selection): explicit Chebyshev bound giving r
+      distinct primes B < p <= X not dividing D > 0.
+    lean: HilbertPrime.small_good_primes
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Unconditional pure-Mathlib theorem; proved in HilbertPrime.Sieve.
+  - source: >-
+      Theorem 5.1 (constant-field specialization preservation): a Galois-stable polynomial root
+      family generating L/K still generates L/K after specialization at distinct values.
+    lean: HilbertPrime.constant_specialization
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Unconditional pure-Mathlib theorem; proved in HilbertPrime.ConstantField.
+  - source: >-
+      Theorem 5.1 (bounded integer nonroot): a nonzero polynomial D in char 0 has a nonroot n <= deg D.
+    lean: HilbertPrime.small_nonroot
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Unconditional pure-Mathlib theorem; proved in HilbertPrime.ConstantField.
+  - source: >-
+      Theorem 5.1 (bounded constant-field specialization): constructs an integer n <= deg D
+      avoiding denominator roots and preserving generation of L/K.
+    lean: HilbertPrime.small_constant_specialization
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Unconditional pure-Mathlib theorem; proved in HilbertPrime.ConstantField.
+  - source: >-
+      Theorem 5.1 (monic constant-cover Galois preservation): bounded integer specialization of a
+      factored monic constant cover preserves splitting field and polynomial Galois group.
+    lean: HilbertPrime.constant_cover_galois
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Unconditional pure-Mathlib theorem; proved in HilbertPrime.GaloisFiber.
+  - source: >-
+      Lemma 4.2 (centered Chinese Remainder Theorem over Z): simultaneous residue representative t
+      with 2|t| <= prod p_i.
+    lean: HilbertPrime.centered_crt
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Unconditional pure-Mathlib theorem; proved in HilbertPrime.Specialization.
+  - source: >-
+      Lemma 4.2 (real-basis coordinate rounding): covering radius <= (1/2) sum ||b_i|| for any
+      finite real basis.
+    lean: HilbertPrime.round_basis
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Unconditional pure-Mathlib theorem; proved in HilbertPrime.Minkowski.
+  - source: >-
+      Lemma 4.2 (fractional ideal coset covering): bounded mixed-embedding representative in every
+      coset of any nonzero fractional ideal of a number field K.
+    lean: HilbertPrime.ideal_coset_cover
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Unconditional pure-Mathlib theorem; proved in HilbertPrime.Minkowski.
+  - source: >-
+      Theorem 5.1 (rational Frobenius forcing): combines good primes, centered CRT, and a forcing
+      tuple to construct t with 2|t| <= X^r and H t = top.
+    lean: HilbertPrime.rational_forcing
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Unconditional pure-Mathlib theorem; proved in HilbertPrime.Specialization.
+  - source: >-
+      Theorem B (generic quadratic Galois group): X^2 - (aT + b) is irreducible over Q(T) with
+      Galois group of order 2 for a != 0.
+    lean: HilbertPrime.affine_generic_group
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Unconditional pure-Mathlib theorem; proved in HilbertPrime.Quadratic.
+  - source: >-
+      Theorem B (effective integral quadratic Hilbert irreducibility over Q): explicit bounded
+      integer t == u (mod M) with 2|t| <= M*(64^4 + 8*ceil(log(|a|M)) + 40) preserving
+      irreducibility and the generic Galois group of X^2 - (aT + b).
+    lean: HilbertPrime.quadratic_hilbert
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Unconditional pure-Mathlib theorem; proved in HilbertPrime.Quadratic.
+  - source: >-
+      Theorem 5.3 (unit-class forcing progression): compatible coprime unit classes for Frobenius
+      forcing combine into one reduced arithmetic progression.
+    lean: HilbertPrime.forcing_progression
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Unconditional pure-Mathlib theorem; proved in HilbertPrime.PrimeFibers.
+  - source: >-
+      Theorem 5.3 (Dirichlet prime forcing): arbitrarily large primes realize simultaneous unit
+      congruences and full specialized subgroup.
+    lean: HilbertPrime.primes_forcing
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Unconditional pure-Mathlib theorem; proved in HilbertPrime.PrimeFibers.
+  - source: >-
+      Theorem 5.3 (qualitative prime quadratic Hilbert irreducibility): arbitrarily large primes
+      p == u (mod M) preserve irreducibility and the generic Galois group of X^2 - (aT + b).
+    lean: HilbertPrime.quadratic_prime_hilbert
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Unconditional pure-Mathlib theorem; proved in HilbertPrime.PrimeFibers.
