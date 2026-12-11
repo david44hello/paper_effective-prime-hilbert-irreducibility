@@ -189,8 +189,17 @@ review:
   reviewers:
   - Google Gemini
   notes: >-
-    Pending independent statement audit and cold verification receipts (cold build, PrintAxioms,
-    kernel replay, and sandboxed lake comparator).
+    Independent statement audit against frozen v1.08 TeX/PDF and cold verification passed with
+    zero defects on Lean 4.35.0: cold scripts/check.sh passed with zero errors across all 15
+    zero-sorry proof modules (4,192 jobs); all 30/30 public theorems (27 primary + 3 isolated
+    Companion) verified strictly standard-only ([propext, Classical.choice, Quot.sound]);
+    whole-library kernel replay passed all 7/7 kernels (leanchecker olean replay across 11
+    inventoried modules, leanexport 73,479 records SHA-256 ec75e10a... accepted by leanchecker,
+    leanchecker-paranoid, lean4lean 73,476 decls, bundled nanoda 76,043 decls, con-leche --verified
+    73,479 decls, con-ron --verified 73,479 decls, plus standalone nanoda 0.4.32 76,043 decls);
+    and sandboxed bwrap lake comparator passed 4/4 across all 27/27 targets (standard 4,037 jobs,
+    external standalone nanoda 0.4.32, --paranoid 6/6 bundled kernels: lean4lean 73,479,
+    con-leche/con-ron 73,482, and negative-control mutation rejected exit 1).
 alignment:
   namespace: HilbertPrime
   statements:

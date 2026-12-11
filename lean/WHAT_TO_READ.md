@@ -88,6 +88,29 @@ Recorded honestly in `CLAIM_MAP.tsv`:
 
 ## 4. Verification
 
-Pending independent statement audit and cold verification receipts (`scripts/check.sh`,
-`PrintAxioms.lean`, `scripts/kernel_replay.sh` + standalone `nanoda 0.4.32`, and sandboxed
-`bwrap` `lake comparator`).
+Independently verified from a cold clone of the frozen bundle on Lean 4.35.0 (`zero` errors across
+all `15` zero-sorry proof modules; `27` deliberate statement-side `sorry` placeholders confined to
+`RegistryChallenge.lean`):
+
+- **Cold `scripts/check.sh`:** `Build completed successfully` (`4,192` jobs, zero errors),
+  `FROZEN_STATEMENTS_SHA256SUMS` `2/2 OK`, `Audited 30 distinct declarations across 6 mapped rows
+  (2 unmapped)`, `AUDIT.md` exact match, clean git working tree.
+- **Axiom Audit (`PrintAxioms.lean` + all-theorem probe):** All `30/30` public theorems (`27`
+  primary `HilbertPrime/*` + `3` isolated `Companion/*`) depend strictly on `[propext,
+  Classical.choice, Quot.sound]` (zero custom axioms, zero `native_decide`).
+- **Whole-Library Kernel Replay (`7/7` kernels):** `leanchecker` `.olean` replay (`10` leaf modules
+  + `1` declaration-free parent `HilbertPrime` = `11` inventoried, `160 s`, peak RSS `3.4 GB`) +
+  `leanexport` (`32/32` safe names, `missing=0`, `0` unsafe/partial, `73,479` declaration records,
+  `554,083,976` B, SHA-256 `ec75e10a...`, axioms strictly `propext, Quot.sound, Classical.choice`)
+  accepted by all `7/7` export checkers (`leanchecker --from-export`, `leanchecker-paranoid
+  --from-export`, `lean4lean --import` `73,476` decls, bundled `nanoda` `76,043` decls, `con-leche
+  --verified` `73,479` decls, `con-ron --verified` `73,479` decls, plus standalone `nanoda 0.4.32`
+  `76,043` decls with zero typechecker errors).
+- **Sandboxed `bwrap` `lake comparator` (`4/4` PASS, all `27/27` targets, `"definition_names": []`):**
+  1. Standard (`4,037` jobs): `Your solution is okay!`;
+  2. External standalone `nanoda 0.4.32`: `Your solution is okay!`;
+  3. `--paranoid` (all `6/6` bundled kernels: `Lean paranoid`, `lean4lean` `73,479` decls, bundled
+     `nanoda`, `con-leche --verified` `73,482` decls, `con-ron --verified` `73,482` decls, `Lean
+     default`): `Your solution is okay!`;
+  4. Negative-control mutation (`invRank G=0 -> 1` in `HilbertPrime.rank_zero_iff`): rejected
+     (`exit 1`).
