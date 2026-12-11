@@ -1,47 +1,40 @@
-# Lean 4 Formalization (`HilbertPrime`)
+# Effective integral Hilbert specialization in prescribed residue classes for the affine quadratic family over Q
 
-Lean 4.35.0 (`Mathlib v4.35.0`) formalization for *"Hilbert's irreducibility theorem holds at small
-primes with prescribed local behavior"* (Dave Goel, v1.08, 24 pp.; Zenodo Concept DOI
-`10.5281/zenodo.25066461`, v1.08 DOI `10.5281/zenodo.25066462`, Hexagon `2612.01115`).
+Let a and b be integers with a ≠ 0. For every positive integer M and every residue
+class u modulo M, there is an integer t in that class with
 
-## Scope
+**2|t| ≤ M (64⁴ + 8 ceil(ln(|a| M)) + 40).**
 
-- **Twenty-seven standalone unconditional Palomar Comparator targets** (`RegistryChallenge.lean` /
-  `RegistrySolution.lean` / `comparator.json`, 247-line pure Mathlib challenge, zero external
-  hypotheses, `"definition_names": []`):
-  - **Definition 3.1 & Proposition 3.2(1–2):** `forces_iff`, `derangement_count`, `missing_class`,
-    `class_rank_bound`, `rank_attained`, `rank_zero_iff`, `rank_one_iff`, `chief_lift`,
-    `solvable_rank`.
-  - **Proposition 3.2(3) & Appendix A:** `symmetric_forcing`, `symmetric_rank_three`,
-    `prime_symmetric_rank`, `prime_symmetric_rank_exact`.
-  - **Lemma 4.2:** `centered_crt`, `round_basis`, `ideal_coset_cover`.
-  - **Theorem 5.1 / Remark 5.2 / Theorem B:** `small_good_primes`, `constant_specialization`,
-    `small_nonroot`, `small_constant_specialization`, `constant_cover_galois`, `rational_forcing`,
-    `affine_generic_group`, `quadratic_hilbert`.
-  - **Theorem 5.3 / Theorem A (qualitative rational prime specialization):** `forcing_progression`,
-    `primes_forcing`, `quadratic_prime_hilbert`.
-- **Library (`11` unconditional modules `HilbertPrime.lean` + `HilbertPrime/*.lean`,
-  `RegistrySolution.lean`, and `3` isolated conditional companion modules `Companion.lean` +
-  `Companion/*.lean` = `15` zero-sorry proof modules total across `17` `.lean` files, `0` errors on
-  `[propext, Classical.choice, Quot.sound]`):**
-  - Isolated `UNREFEREED` companion (`Companion/ERH.lean`, `Companion/Chebotarev.lean`, NEVER
-    imported by `HilbertPrime.lean`, `RegistryChallenge.lean`, or `RegistrySolution.lean`): explicit
-    named `Prop` interfaces (`ExtendedRH`, `PrimeProgressionBound`, `ChebotarevAvoidance`, zero Lean
-    axioms) proving `factor_zero_line`, `effective_prime_forcing`, and `select_frobenius`.
-- **Not formalized in Lean:** Geometric residue-fiber class realization for general regular covers,
-  **Lemma 4.1** (twisted Weil and bad-reduction bounds), successive-minima discriminant constant
-  derivation in **Lemma 4.2**, the CFSG all-simple-group two-class theorem, full quantitative
-  number-field **Theorem A / Theorem 5.3**, and **Theorem C / Theorem 6.1** (effective
-  Grunwald–Wang).
+The polynomial X² − (at + b) is irreducible over Q. Its Galois group has order
+two and is isomorphic to that of X² − (aT + b) over Q(T). The bound is independent
+of b and u.
 
-## How to Verify
+The comparison covers only `HilbertPrime.quadratic_hilbert`. This is the affine
+quadratic case over Q of the integral problem in Theorem B and Theorem 5.1(1).
+The prescribed class and explicit bound are refinements for this family.
+Remark 5.2 credits [Pierre Dèbes](https://doi.org/10.4064/aa8176-12-2015) for
+the good-prime and Chinese remainder method over Q. The prime is auxiliary.
+The witness t need not be positive or prime. This gives neither an effective
+prime bound nor the general number-field theorem. The other 26 unconditional
+results and the three isolated conditional deductions remain outside the comparison.
 
-From `lean/`:
+See [the proof guide](WHAT_TO_READ.md) for the construction and [the claim map](CLAIM_MAP.tsv)
+for the scope of the other results.
 
-```bash
-bash scripts/check.sh          # builds HilbertPrime + Companion + solution, runs hygiene & audit
-lake env lean PrintAxioms.lean # prints types & standard-only axiom reports for all 27 targets + companion
-bash scripts/kernel_replay.sh  # replays all HilbertPrime olean modules & 6 export checkers
+## How to verify
+
+Install [Lean with elan](https://lean-lang.org/install/) and run the following commands
+from `lean/` with the pinned Lean and Mathlib 4.35.0 dependencies.
+
+```sh
+bash scripts/check.sh
+lake comparator --config=comparator.json
 ```
 
-See [WHAT_TO_READ.md](WHAT_TO_READ.md), [CLAIM_MAP.tsv](CLAIM_MAP.tsv), [PROOF_STEPS.tsv](PROOF_STEPS.tsv), [AUDIT.md](AUDIT.md), and [AUDIT_NOTES.md](AUDIT_NOTES.md) for full details.
+The first command checks the statement hashes, builds the library and companion,
+and audits the 30 mapped declarations. It ends with
+`PASS Build, source scan and mapped declaration audit.` The second compares
+the single theorem against `RegistryChallenge.lean`, which contains one deliberate
+proof placeholder. On success it prints `Your solution is okay!`
+
+Copyright (C) Dave Goel 2026--now. Licensed under the Apache License, Version 2.0.
